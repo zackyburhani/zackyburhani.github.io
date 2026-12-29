@@ -1,386 +1,943 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Zacky Burhani H. - Portfolio</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: MyResume - v4.7.0
-  * Template URL: https://bootstrapmade.com/free-html-bootstrap-template-my-resume/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zacky Burhani Hotib — Portfolio</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta name="description" content="Portfolio of Zacky Burhani Hotib, Technical Consultant — Mobile & Web Developer (Mendix, SAP BTP).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Only the icons used on this page: add new icon names here, in alphabetical order -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=add,arrow_downward,arrow_outward,badge,close,extension,factory,groups,hub,mail,school&display=block" rel="stylesheet">
+  <style>
+    html { overflow-x: hidden; } body { overflow-x: clip; } /* the swinging card may never widen the page on phones */
+    :root { --ease: cubic-bezier(0.23, 1, 0.32, 1); }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .contact-mesh {
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(242, 165, 149, 0.32), transparent 50%),
+        radial-gradient(circle at 90% 100%, rgba(120, 163, 214, 0.4), transparent 55%);
+    }
+    /* Decorative blobs behind the page */
+    body::before, body::after { content: ""; position: fixed; z-index: -1; width: 60vmax; height: 60vmax; border-radius: 50%; pointer-events: none; }
+    body::before, body::after, header.fixed { will-change: transform; } /* own layers: no repaint while scrolling */
+    body::before { top: -25vmax; left: -20vmax; background: radial-gradient(circle, rgb(120 163 214 / .35), transparent 62%); }
+    body::after { bottom: -30vmax; right: -20vmax; background: radial-gradient(circle, rgb(233 162 59 / .18), transparent 62%); }
+    .glass { background: linear-gradient(180deg, rgb(255 255 255 / .97), rgb(255 255 255 / .9)); border: 1px solid rgb(255 255 255 / .8);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 .5px rgb(24 35 47 / .08), 0 4px 14px -6px rgb(24 35 47 / .18); }
+    .btn-glow { box-shadow: 0 8px 20px -10px #3D72AD; transition: transform 200ms var(--ease), box-shadow 200ms ease, background-color 150ms ease; }
+    .btn-glow:hover { box-shadow: 0 14px 28px -10px #3D72AD; }
+    a:active { transform: scale(.97); }
+    .pulse { animation: pulse 2s var(--ease) infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 4px #EAF1FF, 0 0 0 4px rgb(61 114 173 / .5); } 70%, 100% { box-shadow: 0 0 0 4px #EAF1FF, 0 0 0 12px rgb(61 114 173 / 0); } }
+    /* Nav: sliding active indicator */
+    #nav-ind { transition: left 460ms cubic-bezier(.3, 1.25, .6, 1), width 460ms cubic-bezier(.3, 1.25, .6, 1), opacity 200ms ease; }
+    #nav a { transition: color 250ms ease; }
+    #nav a.active { color: #fff; }
+    /* Entrance: the hero rises on load, .r items when they scroll into view (see script) */
+    .rise > * { animation: rise 900ms var(--ease) backwards; }
+    .rise > :nth-child(2) { animation-delay: 90ms; } .rise > :nth-child(3) { animation-delay: 180ms; }
+    @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+    .r { opacity: 0; }
+    @media print { .r { opacity: 1; } }
+    /* Lanyard */
+    #badge svg { position: absolute; overflow: visible; pointer-events: none; fill: none; }
+    #card { left: 0; top: 0; will-change: transform; }
+    #card, #card .hit { touch-action: pan-y; } /* swiping up or down on the card still scrolls the page */
+    #card .hit { pointer-events: auto; cursor: grab; }
+    #card.drag .hit { cursor: grabbing; }
+    section[id] { scroll-margin-top: 96px; }
+    /* Back-to-top rocket */
+    #to-top { opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
+    #to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+    #to-top.launch { pointer-events: none; }
+    #to-top .flame { transform-origin: 12px 23px; transform: scaleY(0); }
+    #to-top:hover .flame { animation: flicker-s 140ms infinite alternate; }
+    #to-top.launch .flame { animation: flicker 80ms infinite alternate; }
+    #to-top .shake { transform-box: fill-box; transform-origin: center; }
+    #to-top.launch .shake { animation: shake 70ms infinite alternate; }
+    @keyframes flicker-s { from { transform: scaleY(.35); } to { transform: scaleY(.6); } }
+    @keyframes flicker { from { transform: scaleY(.85); } to { transform: scaleY(1.25); } }
+    @keyframes shake { from { transform: translateX(-1px) rotate(-3deg); } to { transform: translateX(1px) rotate(3deg); } }
+    .smoke { position: absolute; left: 50%; bottom: 4px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #D6DFEA; pointer-events: none;
+      animation: smoke 800ms ease-out forwards; }
+    @keyframes smoke { to { transform: translate(var(--dx), 16px) scale(2.6); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .r { opacity: 1; } .rise > * { animation: none; } .ys, .tilt { transition: none; } .pulse { animation: none; } #nav-ind { transition: none; } }
+    /* More projects: year buttons on a rail + spotlight/tilt cards */
+    #year-scrub { position: relative; display: flex; gap: 10px; overflow-x: auto; padding: 8px 2px; scrollbar-width: none; }
+    #year-scrub::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #D6DFEA, #3D72AD 50%, #E9A23B); }
+    .ys { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; min-width: 92px; padding: 10px 16px 8px; border-radius: 16px; background: #fff; border: 1px solid #D6DFEA; font-size: 14px; line-height: 18px; font-weight: 700; color: #526273; transition: transform 300ms var(--ease), background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+    .ys small { font-size: 12px; font-weight: 500; }
+    @media (hover: hover) { .ys:hover { color: #28609A; border-color: #3D72AD; transform: translateY(-2px); } }
+    .ys.on { background: #3D72AD; border-color: #3D72AD; color: #fff; transform: translateY(-4px); }
+    .ys:focus-visible { outline: 2px solid #28609A; outline-offset: 2px; }
+    .tilt { isolation: isolate; transition: transform 350ms var(--ease), border-color 300ms ease; }
+    @media (hover: hover) { .tilt:hover { border-color: rgb(61 114 173 / .45); } }
+    .tilt::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity 300ms ease; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(61 114 173 / .16), transparent 70%); }
+    @media (hover: hover) { .tilt:hover::before { opacity: 1; } }
+    /* Project details popup */
+    .points > li { break-inside: avoid; margin-bottom: 12px; padding-left: 16px; position: relative; }
+    .points > li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: #E9A23B; }
+    #detail::backdrop { background: rgb(24 35 47 / .55); }
+    /* University logo fading into the card corner */
+    .campus { opacity: .55; position: absolute; top: 50%; right: 4px; height: 150px; width: auto; transform: translateY(-50%); pointer-events: none; -webkit-mask-image: linear-gradient(to left, #000 20%, transparent 95%); mask-image: linear-gradient(to left, #000 20%, transparent 95%); }
+    .campus-bl { height: 176px; right: -8px; opacity: .8; background: radial-gradient(closest-side, #fff 83%, transparent 84%); }
+    .detail-btn { margin-top: auto; align-self: flex-start; padding: 12px 20px; border-radius: 9999px; font-size: 14px; line-height: 20px; font-weight: 600; background: #EAF1FF; color: #00325A; transition: background-color 150ms ease, color 150ms ease; }
+    @media (hover: hover) { .detail-btn:hover { background: #3D72AD; color: #fff; } }
+    .detail-btn:focus-visible { outline: 2px solid #3D72AD; outline-offset: 2px; }
+    /* Skills: one row that scrolls sideways, fading out at the right edge */
+    #about > div > * { min-width: 0; }
+    #about li > .material-symbols-outlined { flex: none; }
+    .skills { display: flex; gap: 8px; overflow-x: auto; padding: 8px 48px 12px 2px; scrollbar-width: thin; scrollbar-color: #3D72AD transparent; -webkit-mask-image: linear-gradient(to left, transparent, #000 48px); mask-image: linear-gradient(to left, transparent, #000 48px); }
+    .skills .chip { flex: none; }
+    .skills:focus-visible { outline: 2px solid #3D72AD; border-radius: 8px; }
+    .chip { font-size: 12px; line-height: 16px; font-weight: 600; padding: 4px 12px; border-radius: 9999px; background: #ECF1F6; color: #526273; border: 1px solid #D6DFEA; }
+  </style>
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <style>
+    /* About: photo on top, the paper plane scene fills the space under it */
+    .about-side { display: flex; flex-direction: column; gap: 20px; }
+    .sky { position: relative; flex: 1 1 170px; min-height: 170px; max-height: 300px; width: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+    .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    @media (min-width: 768px) { .sky { max-width: 320px; } }
+    /* Responsive layout. Loaded after Tailwind so it can override utilities. */
+    .hero { display: grid; gap: 28px; justify-items: center; }
+    .hero-text { align-items: center; text-align: center; }
+    .hero-text > :last-child { justify-content: center; }
+    #badge { order: -1; height: 290px; }
+    @media (min-width: 768px), (min-width: 560px) and (orientation: landscape) { /* tablet, desktop, phone on its side */
+      .hero { grid-template-columns: 7fr 5fr; align-items: center; gap: 32px; }
+      .hero-text { align-items: flex-start; text-align: left; justify-self: start; }
+      .hero-text > :last-child { justify-content: flex-start; }
+      #badge { order: 0; height: min(660px, calc(100svh - 140px)); }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) { .hero-text h1 { font-size: 46px; line-height: 52px; } }
+    @media (max-width: 1023px) { /* campus logos get their own space beside the text */
+      #education .campus { height: 116px; right: 4px; }
+      #education h4, #education p { max-width: calc(100% - 104px); }
+    }
+    @media (max-width: 639px) {
+      footer { flex-direction: column; gap: 6px !important; } /* centred, clear of the rocket button */
+      #contact a { margin-right: -4px; }
+      .hero-text > :last-child { gap: 10px; }
+      .hero-text > :last-child > a { padding-inline: 18px; }
+      .tilt h3 { font-size: 17px; line-height: 24px; }
+      .timeline { padding-left: 20px; margin-left: 6px; gap: 20px; }
+      .timeline > li > span { left: -29px; }
+      #year-scrub { margin-inline: calc(50% - 50vw); padding-inline: 20px; }
+      /* project cards become compact rows: number, title, icon */
+      #more-projects { gap: 12px; }
+      .tilt { display: grid; grid-template-columns: 32px 1fr 24px; gap: 10px 12px; padding: 18px; align-items: start; }
+      .tilt > :first-child { display: contents; }
+      .tilt > :first-child > :first-child { font-size: 20px; line-height: 24px; color: #3D72AD; }
+      .tilt > :first-child > :nth-child(2) { grid-area: 1 / 3; }
+      .tilt > :nth-child(2) { grid-area: 1 / 2; }
+      .tilt > .chip { grid-area: 2 / 2; justify-self: start; }
+    }
+    @media (max-width: 419px) { #nav a { padding-inline: 11px; } }
+    @media (max-width: 359px) { #nav a { padding-inline: 9px; font-size: 13px; } }
+    @media (max-width: 389px), (orientation: landscape) and (max-height: 480px) { /* small phones, and phones on their side */
+      .hero-text h1 { font-size: 33px; line-height: 40px; }
+      .hero-text [role=status] > :last-child { font-size: 11px; letter-spacing: 0; }
+    }
+    @media (orientation: landscape) and (max-height: 480px) {
+      #top { padding-top: 84px; padding-bottom: 24px; }
+      .hero-text { gap: 14px; }
+      .hero-text .text-title-lg { font-size: 17px; line-height: 24px; }
+    }
+  </style>
 </head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+<div class="relative min-h-screen flex flex-col">
 
-<body>
-
-  <!-- ======= Mobile nav toggle button ======= -->
-  <!-- <button type="button" class="mobile-nav-toggle d-xl-none"><i class="bi bi-list mobile-nav-toggle"></i></button> -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
-  <!-- ======= Header ======= -->
-  <header id="header" class="d-flex flex-column justify-content-center">
-
-    <nav id="navbar" class="navbar nav-menu">
-      <ul>
-        <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
-        <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-        <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
-        <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
-        <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
-      </ul>
-    </nav><!-- .nav-menu -->
-
-  </header><!-- End Header -->
-
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center">
-    <div class="container" data-aos="zoom-in" data-aos-delay="100">
-      <h1>Zacky Burhani Hotib</h1>
-      <p>I'm <span class="typed" data-typed-items="Technical Consultant"></span></p>
-      <div class="social-links">
-        <!-- <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>
-        <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
-        <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
-        <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a> -->
-        <a href="https://www.linkedin.com/in/zacky-burhani-hotib-b05a9114a/" target="_blank" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-      </div>
+  <!-- Navigation (fixed, so the hero can fill the whole screen) -->
+  <header class="fixed top-3 md:top-6 inset-x-0 z-40 px-2 md:px-page-margin pointer-events-none">
+    <div class="max-w-6xl mx-auto flex justify-center">
+      <nav id="nav" aria-label="Main navigation" class="relative pointer-events-auto inline-flex items-center gap-0.5 sm:gap-1 p-1.5 rounded-full glass">
+        <span id="nav-ind" class="absolute top-1/2 -translate-y-1/2 h-11 rounded-full bg-primary shadow-sm opacity-0" aria-hidden="true"></span>
+        <a href="#about" class="relative z-10 px-4 py-3 rounded-full font-label text-label-lg hover:text-primary">About</a>
+        <a href="#projects" class="relative z-10 px-4 py-3 rounded-full font-label text-label-lg hover:text-primary">Projects</a>
+        <a href="#experience" class="relative z-10 px-4 py-3 rounded-full font-label text-label-lg hover:text-primary">Experience</a>
+        <a href="#contact" class="relative z-10 px-4 py-3 rounded-full font-label text-label-lg hover:text-primary">Contact</a>
+      </nav>
     </div>
-  </section><!-- End Hero -->
+  </header>
 
-  <main id="main">
+  <main class="flex-1 w-full">
 
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-      <div class="container" data-aos="fade-up">
-
-        <div class="section-title">
-          <h2>About</h2>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4">
-            <img src="assets/img/profile-img.png" style="border-radius: 25px;" class="img-fluid" alt="">
+    <!-- Hero: fills the screen, content vertically centered -->
+    <section id="top" aria-label="Introduction" class="relative w-full max-w-6xl mx-auto px-page-margin min-h-svh flex items-center pt-28 pb-16">
+      <div class="hero w-full">
+        <div class="hero-text flex flex-col gap-gutter-lg rise">
+          <span role="status" class="inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-outline-variant">
+            <span class="w-2 h-2 shrink-0 rounded-full bg-primary pulse" aria-hidden="true"></span>
+            <span class="font-label text-label-sm">Mendix &amp; SAP Integration · <span id="years">7</span>+ years of experience</span>
+          </span>
+          <div class="flex flex-col gap-gutter-md">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">Zacky Burhani Hotib</h1>
+            <p class="font-title text-title-lg text-primary-subtle">Technical Consultant - Mendix Advanced Certified</p>
           </div>
-          <div class="col-lg-8 pt-4 pt-lg-0 content">
-            <h3>Technical Consultant - Mobile &amp; Web Developer.</h3>
-            <p>
-              Dedicated to develop and expand IT solutions in ERP field and easily adaptive in a new environment.
-            </p>
-            <div class="row">
-              <div class="col-lg-12">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i><span><b>Expertise in Mendix Low-Code Platform</b> : Over five years of hands-on experience in designing 
-                    and implementing scalable, user-friendly applications based on client requirements with full integration to SAP S/4HANA or SAP Business One. </span></li>
-                  <li><i class="bi bi-chevron-right"></i><span><b>Project Management</b> : Proficient in managing cross-functional teams to ensure timely delivery 
-                    of solutions within scope and budget</span></li>
-                  <li><i class="bi bi-chevron-right"></i><span><b>Industry Diversity</b> : Demonstrated ability to adapt and deliver solutions across various industries, 
-                    ensuring alignment with unique business processes and goals. </span></li>
-                  <li><i class="bi bi-chevron-right"></i><span><b>Innovative Problem-Solving</b> : Skilled in analyzing complex requirements and translating them 
-                    into functional applications that drive efficiency and productivity.</span></li>
-                </ul>
-              </div>
-            </div>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#projects" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary btn-glow hover:bg-primary-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span class="font-label text-label-lg">See my work</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+            <a href="https://www.linkedin.com/in/zackyburhanihotib/" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface-card border border-outline-variant shadow-sm hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">badge</span>
+              <span class="font-label text-label-lg">LinkedIn Profile</span>
+            </a>
           </div>
         </div>
 
-      </div>
-    </section><!-- End About Section -->
-
-    <!-- ======= Facts Section ======= -->
-    <section id="facts" class="facts">
-      <div class="container" data-aos="fade-up">
-
-        <div class="section-title">
-          <h2>Technical Skills</h2>
+        <!-- ID card on a braided cord (physics in the script below) -->
+        <div id="badge" class="relative w-full max-w-[360px] justify-self-center">
+          <svg aria-hidden="true">
+            <defs>
+              <linearGradient id="bMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b98a9"/><stop offset=".4" stop-color="#eef2f6"/><stop offset=".7" stop-color="#c9d2dc"/><stop offset="1" stop-color="#5f6b7a"/></linearGradient>
+              <linearGradient id="bSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+              <clipPath id="bPhoto"><rect x="-62" y="100" width="124" height="140" rx="12"/></clipPath>
+              <pattern id="bBars" width="9" height="24" patternUnits="userSpaceOnUse"><rect width="3" height="24" fill="#18232F"/><rect x="5" width="1.5" height="24" fill="#18232F"/></pattern>
+            </defs>
+            <!-- one round braided cord in the card's blue: edge + body + weave + highlight -->
+            <g data-cord>
+              <path stroke="#1d3f66" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path stroke="#3D72AD" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path stroke="#00325A" stroke-opacity=".3" stroke-width="8" stroke-dasharray="1.5 3.5"/>
+              <path stroke="#EAF1FF" stroke-opacity=".55" stroke-width="1.6" transform="translate(-1.6 0)"/>
+            </g>
+          </svg>
+          <!-- The card is its own layer: drawn once, then only moved, so the text stays steady while it swings -->
+          <svg id="card" viewBox="-175 -20 350 450" role="img" aria-label="Zacky Burhani Hotib's ID card hanging on a cord">
+            <image href="assets/img/card-shadow.webp" x="-175" y="-20" width="350" height="450"/>
+            <g class="hit">
+              <!-- metal clip -->
+              <rect x="-13" y="-6" width="26" height="20" rx="3" fill="url(#bMetal)" stroke="#5f6b7a"/>
+              <line x1="-13" y1="0" x2="13" y2="0" stroke="#5f6b7a" stroke-width=".8"/>
+              <path d="M-9 14 V24 M9 14 V24" stroke="url(#bMetal)" stroke-width="4" stroke-linecap="round"/>
+              <!-- card -->
+              <rect x="-115" y="24" width="230" height="326" rx="18" fill="#fff" stroke="#D6DFEA" stroke-width="1.5"/>
+              <path d="M-115 42a18 18 0 0 1 18-18h194a18 18 0 0 1 18 18v42h-230z" fill="#3D72AD"/>
+              <rect x="-24" y="36" width="48" height="9" rx="4.5" fill="#EEF3F8" stroke="#28609A"/>
+              <text x="0" y="70" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" fill="#fff" text-anchor="middle">METRODATA GROUP</text>
+              <rect x="-115" y="84" width="230" height="5" fill="#E9A23B"/>
+              <rect x="-62" y="100" width="124" height="140" rx="12" fill="#ECF1F6"/>
+              <image href="assets/img/profile1.webp" x="-62" y="100" width="124" height="140" preserveAspectRatio="xMidYMid slice" clip-path="url(#bPhoto)"/>
+              <text x="0" y="268" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800" fill="#18232F" text-anchor="middle">Zacky Burhani Hotib</text>
+              <text x="0" y="288" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#28609A" text-anchor="middle">Technical Consultant</text>
+              <line x1="-95" y1="302" x2="95" y2="302" stroke="#D6DFEA"/>
+              <rect x="-58" y="312" width="116" height="18" fill="url(#bBars)"/>
+              <rect x="-115" y="24" width="230" height="326" rx="18" fill="url(#bSheen)" pointer-events="none"/>
+            </g>
+          </svg>
         </div>
-
-        <div class="row">
-
-          <div class="col-lg-3 col-md-6">
-            <div class="count-box">
-              <i class="bi bi-code-square"></i>
-              <p><b>Mendix Low Code Platform</b></p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 mt-5 mt-md-0">
-            <div class="count-box">
-              <i class="bi bi-code"></i>
-              <p><b>DSI Low Code Platform</b></p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
-            <div class="count-box">
-              <i class="bi bi-clouds-fill"></i>
-              <p><b>SAP Cloud Platform</b></p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
-            <div class="count-box">
-              <i class="bi bi-server"></i>
-              <p><b>SQL</b></p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Facts Section -->
-
-    <!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Resume</h2>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4><a href="https://www.budiluhur.ac.id/" target="_blank">Bachelor Degree of Information System</a></h4>
-              <h5>2015 - 2019</h5>
-              <p><em>Budi Luhur University, ID</em></p>
-              <!-- <p>Qui deserunt veniam. Et sed aliquam labore tempore sed quisquam iusto autem sit. Ea vero voluptatum qui ut dignissimos deleniti nerada porti sand markend</p> -->
-            </div>
-            <div class="resume-item">
-              <h4><a href="https://www.ukm.my/portalukm/" target="_blank">Computer Science</a></h4>
-              <h5>2017 - 2017</h5>
-              <p><em>National University of Malaysia, MY</em></p>
-              <!-- <p>Quia nobis sequi est occaecati aut. Repudiandae et iusto quae reiciendis et quis Eius vel ratione eius unde vitae rerum voluptates asperiores voluptatem Earum molestiae consequatur neque etlon sader mart dila</p> -->
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Professional Experience</h3>
-            <div class="resume-item">
-              <h4><a href="https://id.linkedin.com/company/soltius" target="_blank">Technical Consultant</a></h4>
-              <h5>Oct 2019 - Present</h5>
-              <p><em>PT. Soltius Indonesia, Jakarta, ID </em></p>
-              <ul>
-                <li>Develop Programs using Mendix, DSI and MDK Platform</li>
-                <li>Develop Integration based on OData or other services </li>
-                <li>Support and Maintenance Existing Project </li>
-                <li>RnD DSI and Mendix Low Code Platform</li>
-                <li>RnD SAP Cloud Platform Features</li>
-                <li>Create PoC Apps for Presales needs</li>
-                <li>Research and development of internal project about new SAP technology especially in the field of low-code such as SAP Build Apps, SAP BTP & SAP MDK.</li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4><a href="https://id.linkedin.com/company/zonasea" target="_blank">Frontend Engineer</a></h4>
-              <h5>Sept 2019 - Oct 2019</h5>
-              <p><em>Zonasea Jakarta, ID</em></p>
-              <ul>
-                <li>Develop Main Features</li>
-                <li>Bugs Fixing and Enhance Web Application</li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4><a href="https://id.linkedin.com/company/nawatech" target="_blank">Software Developer</a></h4>
-              <h5>Nov 2018 - Feb 2019</h5>
-              <p><em>Nawatech, Jakarta, ID</em></p>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
-    <!-- End Resume Section -->
 
-    <!-- ======= Portfolio Section ======= -->
-    <section id="portfolio" class="resume">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Portfolio</h2>
-          <!-- <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p> -->
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-
-            <div class="resume-item">
-              <h4><a href="https://www.linkedin.com/feed/update/urn:li:activity:7466050745352548352/" target="_blank"> Warehouse Management System </a></h4>
-              <h5>Jan 2026 - May 2026</h5>
-              <p><em>PT. Timur Raya Anugerah Damai, Jakarta, ID </em></p>
-            </div>
-
-            <div class="resume-item">
-              <h4><a href="" target="_blank"> Permit Approval Safety System (PASS) </a></h4>
-              <h5>Sep 2025 - Dec 2025</h5>
-              <p><em>PT Transportasi Gas Indonesia, Jakarta, ID </em></p>
-            </div>
-
-            <div class="resume-item">
-              <h4><a href="" target="_blank"> Surveyor Application </a></h4>
-              <h5>Feb 2023 - Aug 2025</h5>
-              <p><em>PT. ANINDYA WIRAPUTRA KONSULT, Jakarta, ID </em></p>
-            </div>
-
-            <div class="resume-item">
-              <h4><a href="https://eproc.ppa.co.id/p/used-equipment" target="_blank"> Used Equipment & Pra-Seleksi Vendor </a></h4>
-              <h5>Oct 2024 - Nov 2024</h5>
-              <p><em>PT. Putra Perkasa Abadi, Jakarta, ID </em></p>
-            </div>
-
-            <div class="resume-item">
-              <h4><a href="" target="_blank"> Mendix WMS Implementation </a></h4>
-              <h5>Aug 2024 - Sep 2024</h5>
-              <p><em>Belia, Surabaya, ID </em></p>
-            </div>
-
-            <div class="resume-item">
-              <h4><a href="" target="_blank"> Customer Portal </a></h4>
-              <h5>Feb 2022 - Mar 2023</h5>
-              <p><em>PT. Unilever Enterprise Indonesia, Jakarta, ID </em></p>
-            </div>
-
-            <div class="resume-item">
-              <h4><a href="https://super.mind.id/" target="_blank"> Super Application </a></h4>
-              <h5>Dec 2022 - Feb 2023</h5>
-              <p><em>Mind ID Super App, Jakarta, ID </em></p>
-            </div>
-
-            <div class="resume-item">
-              <h4><a href="https://pti100.apps.ap-2a.mendixcloud.com/" target="_blank"> SFA Mobile Implementation </a></h4>
-              <h5>Aug 2022 - Jan 2022</h5>
-              <p><em>PT. Prakasa Tunggal Indonesia, Bandung, ID </em></p>
-            </div>
+    <!-- About -->
+    <section id="about" aria-labelledby="heading-about" class="w-full max-w-6xl mx-auto px-page-margin py-section border-t border-outline-variant">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+        <div class="about-side md:col-span-4 md:self-stretch">
+          <div class="relative aspect-square w-full max-w-xs mx-auto md:mx-0 rounded-xl bg-surface-card border border-outline-variant shadow-sm p-gutter-md">
+            <img src="assets/img/profile.webp" alt="" width="600" height="600" loading="lazy" decoding="async" class="w-full h-full rounded-lg object-cover bg-surface-container border border-outline-variant">
           </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-
-            <div class="resume-item">
-              <h4><a href="https://www.soltius.co.id/news/kick-off-meeting-pt-abc-president-centralized-workflow-portal" target="_blank"> ABC President Advertising & Promotion Portal </a></h4>
-              <h5>Nov 2021 - Feb 2022</h5>
-              <p><em>PT. ABC President Indonesia, Jakarta, ID </em></p>
-            </div>
-
-            <div class="resume-item">
-              <h4><a href="https://www.linkedin.com/posts/soltius_trad-mendix-golive-activity-6866273113508864000-ENcz" target="_blank">SFA Mobile Implementation</a></h4>
-              <h5>Sept 2021 - Nov 2021</h5>
-              <p><em>PT. Timur Raya Anugerah Damai, Jakarta, ID </em></p>
-            </div>
-
-            <div class="resume-item">
-              <h4><a href="https://www.linkedin.com/posts/soltius_golive-soltiusindonesia-siemensmendix-activity-6823851497567219712-lsKu" target="_blank">SFA Mobile Implementation</a></h4>
-              <h5>Jun 2021 - Aug 2021</h5>
-              <p><em>PT. Istana Surya Perkasa, Surabaya, ID </em></p>
-            </div>
-
-            <div class="resume-item">
-              <h4>QM DSI Mobile Application for Garudafood</h4>
-              <h5>Jul 2020 - Aug 2020</h5>
-              <p><em>PT Garudafood Putra Putri Jaya Tbk, Pati, ID </em></p>
-            </div>
-
-            <div class="resume-item">
-              <h4><a href="https://play.google.com/store/apps/details?id=com.dsiglobal.mobileclient" target="_blank">DSI Mobile Implementation</a></h4>
-              <h5>Nov 2019 - Apr 2020</h5>
-              <p><em>PT Synnex Metrodata Indonesia, Jakarta, ID </em></p>
-            </div>
-
-            <div class="resume-item">
-              <h4><a href="https://zonasea.com/" target="_blank">Zonasea Web Application</a></h4>
-              <h5>Sep 2019 - Oct 2019</h5>
-              <p><em>Zonasea, Jakarta, ID </em></p>
-            </div>
-
+          <div class="sky" aria-hidden="true"><canvas id="plane"></canvas></div>
+        </div>
+        <div class="md:col-span-8 flex flex-col gap-gutter-md">
+          <h2 id="heading-about" class="font-headline text-headline-lg-mobile md:text-headline-lg">About Me</h2>
+          <p class="font-body text-body-lg text-on-surface-muted max-w-prose">
+            I'm a Technical Consultant specializing in web and mobile application development using low-code platforms such as Mendix and DSI. I have experience integrating applications with ERP systems, including SAP S/4HANA, SAP Business One, and other enterprise solutions.
+          </p>
+          <p class="font-body text-body-lg text-on-surface-muted max-w-prose">
+            My main focus is delivering practical IT solutions that support business processes, particularly in the ERP field. I enjoy exploring new technologies, adapting to different environments, and collaborating with teams to solve problems and deliver solutions that create real business value.
+          </p>
+          <ul class="grid sm:grid-cols-2 gap-gutter-md max-w-prose">
+            <li class="flex gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">groups</span><span class="text-body-md text-on-surface-muted"><b class="text-on-surface">Project management</b><br>Leading cross-functional teams within scope and budget.</span></li>
+            <li class="flex gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">factory</span><span class="text-body-md text-on-surface-muted"><b class="text-on-surface">Industry diversity</b><br>FMCG, energy, mining, distribution and more.</span></li>
+            <li class="flex gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">extension</span><span class="text-body-md text-on-surface-muted"><b class="text-on-surface">Problem solving</b><br>Turning complex requirements into working apps.</span></li>
+            <li class="flex gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">hub</span><span class="text-body-md text-on-surface-muted"><b class="text-on-surface">Integration</b><br>OData, SAP BTP, SAP MDK and SAP Build Apps.</span></li>
+          </ul>
+          <div class="skills" role="region" aria-label="Skills" tabindex="0">
+            <span class="chip">Mendix Low Code</span>
+            <span class="chip">DSI Low Code</span>
+            <span class="chip">SAP Cloud Platform</span>
+            <span class="chip">SAP BTP</span>
+            <span class="chip">SAP MDK</span>
+            <span class="chip">SQL</span>
+            <span class="chip">Docker</span>
+            <span class="chip">AI Agent</span>
+            <span class="chip">AI Studio</span>
+            <span class="chip">Altair Monarch</span>
+            <span class="chip">Panopticon</span>
+            <span class="chip">Graph Database</span>
+            <span class="chip">Linux</span>
           </div>
         </div>
-
       </div>
-    </section><!-- End Portfolio Section -->
+    </section>
 
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
-      <div class="container" data-aos="fade-up">
-
-        <div class="section-title">
-          <h2>Contact</h2>
+    <!-- Featured projects -->
+    <section id="projects" aria-labelledby="heading-projects" class="w-full max-w-6xl mx-auto px-page-margin py-section border-t border-outline-variant">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="heading-projects" class="font-headline text-headline-lg-mobile md:text-headline-lg">Featured Projects</h2>
+          <p class="font-body text-body-md text-on-surface-muted">Recent implementations for enterprise clients in Indonesia.</p>
         </div>
-
-        <div class="row mt-1">
-
-          <div class="col-lg-4">
-            <div class="info">
-              <div class="address">
-                <i class="bi bi-geo-alt"></i>
-                <h4>Location:</h4>
-                <p>Soho Capital @Podomoro City 15th Floor Suite SC - 1503-05 Jl. Letjen. S.Parman, Kav. 28 - Tanjung Duren Selatan, Grogol petamburan, RT.3/RW.5, Tj. Duren Sel., Kec. Grogol petamburan, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11470</p>
-              </div>
-
-              <div class="email">
-                <i class="bi bi-envelope"></i>
-                <h4>Email:</h4>
-                <p>zacky.hotib@soltius.co.id</p>
-              </div>
-
-              <!-- <div class="phone">
-                <i class="bi bi-phone"></i>
-                <h4>Call:</h4>
-                <p>+1 5589 55488 55s</p>
-              </div> -->
-
+        <!-- WMS runs the full width, the other two sit side by side -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="md:col-span-2 bg-surface-card border border-outline-variant rounded-xl p-gutter-lg shadow-sm grid lg:grid-cols-[3fr_2fr] items-center gap-gutter-md lg:gap-gutter-xl">
+            <img src="assets/img/wms-login.webp" alt="Sign-in screen of the SOLiD Warehouse Management System" width="1200" height="569" loading="lazy" decoding="async" class="w-full rounded-lg border border-outline-variant">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-md">Warehouse Management System</h3>
+              <p class="font-body text-body-md text-on-surface-muted">End-to-end WMS for PT. Timur Raya Anugerah Damai, with real-time inventory visibility and SAP Business One integration.</p>
+              </header>
+              <div class="flex flex-wrap gap-gutter-sm"><span class="chip">Dec 2025 – May 2026</span><span class="chip">Mendix</span><span class="chip">SAP Business One</span></div>
+              <button type="button" data-detail="wms" class="detail-btn">View details</button>
             </div>
+          </article>
+          <article class="bg-surface-card border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <img src="assets/img/intranet-portal.webp" alt="Home page of the TGI Intranet Portal with applications, documents, events and announcements" width="1200" height="562" loading="lazy" decoding="async" class="w-full rounded-lg border border-outline-variant">
+            <header class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg">Intranet Portal</h3>
+            <p class="font-body text-body-md text-on-surface-muted">Internal platform for PT. Transportasi Gas Indonesia that centralizes corporate information, with Microsoft Entra ID sign-in and role-based access.</p>
+            </header>
+            <div class="flex flex-wrap gap-gutter-sm"><span class="chip">Jul – Aug 2026</span><span class="chip">Mendix</span><span class="chip">Microsoft Entra ID</span></div>
+            <button type="button" data-detail="intranet" class="detail-btn">View details</button>
+          </article>
+          <article class="bg-surface-card border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <img src="assets/img/pass-dashboard.webp" alt="PASS dashboard showing JSA, pre-job, cold work and hot work permit status" width="1000" height="451" loading="lazy" decoding="async" class="aspect-[1200/562] object-cover object-top w-full rounded-lg border border-outline-variant">
+            <header class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg">Permit Approval Safety System (PASS)</h3>
+            <p class="font-body text-body-md text-on-surface-muted">Permit to Work application for PT Transportasi Gas Indonesia: permits, multi-level approvals and delegation.</p>
+            </header>
+            <div class="flex flex-wrap gap-gutter-sm"><span class="chip">Sep – Dec 2025</span><span class="chip">Mendix</span><span class="chip">Docker</span></div>
+            <button type="button" data-detail="pass" class="detail-btn">View details</button>
+          </article>
+        </div>
+      </div>
+      <dialog id="detail" aria-labelledby="detail-title" class="m-auto w-[min(860px,calc(100vw-32px))] max-h-[85dvh] overflow-hidden rounded-xl bg-surface-card text-on-surface p-0 shadow-md"></dialog>
+    </section>
 
-          </div>
+    <!-- More projects (rendered from the array below) -->
+    <section aria-labelledby="heading-more" class="w-full max-w-6xl mx-auto px-page-margin py-section border-t border-outline-variant">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="heading-more" class="font-headline text-headline-lg-mobile md:text-headline-lg">More Projects</h2>
+          <p class="font-body text-body-md text-on-surface-muted">Mendix, DSI and SFA mobile implementations since 2019.</p>
+        </div>
+        <div id="year-scrub" role="group" aria-label="Filter projects by the year they ended"></div>
+        <div id="more-projects" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg"></div>
+      </div>
+    </section>
 
-          <div class="col-lg-8 mt-5 mt-lg-0">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.6725518758235!2d106.7874556147689!3d-6.174574695529783!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f401b8e14361%3A0xaaed019f5512a92c!2sPT.%20Soltius%20Indonesia!5e0!3m2!1sid!2sid!4v1651305435141!5m2!1sid!2sid" frameborder="0" style="border:0; width: 100%; height: 290px;" allowfullscreen></iframe>
-          </div>
-
+    <!-- Experience -->
+    <section id="experience" aria-labelledby="heading-experience" class="w-full max-w-6xl mx-auto px-page-margin py-section border-t border-outline-variant">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="heading-experience" class="font-headline text-headline-lg-mobile md:text-headline-lg">Experience</h2>
+          <p class="font-body text-body-md text-on-surface-muted">My professional journey since 2018.</p>
         </div>
 
+        <ol class="timeline relative border-l-2 border-outline-variant pl-gutter-xl flex flex-col gap-gutter-xl ml-2">
+          <li class="relative">
+            <span class="absolute -left-[41px] top-1.5 w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-primary-container" aria-hidden="true"></span>
+            <div class="bg-surface-card border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-lg">Technical Consultant</h3>
+                <span class="font-label text-label-sm px-3 py-1 rounded-full bg-primary-container text-on-primary-container">Oct 2019 – Present</span>
+              </div>
+              <a href="https://id.linkedin.com/company/soltius" target="_blank" rel="noopener" class="self-start py-3 -my-3 font-label text-label-lg text-primary hover:underline">PT. Soltius Indonesia · Jakarta</a>
+              <ul class="list-disc pl-5 font-body text-body-md text-on-surface-muted space-y-1">
+                <li>Develop applications with Mendix, DSI and SAP MDK.</li>
+                <li>Build OData-based integrations.</li>
+                <li>Support and maintain existing projects.</li>
+                <li>R&amp;D on DSI, Mendix, SAP Cloud Platform, SAP Build Apps, SAP BTP and SAP MDK.</li>
+                <li>Build proof-of-concept apps for presales.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[41px] top-1.5 w-3.5 h-3.5 rounded-full bg-amber-accent ring-4 ring-amber-container" aria-hidden="true"></span>
+            <div class="bg-surface-card border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-lg">Frontend Engineer</h3>
+                <span class="chip">Sep 2019 – Oct 2019</span>
+              </div>
+              <a href="https://id.linkedin.com/company/zonasea" target="_blank" rel="noopener" class="self-start py-3 -my-3 font-label text-label-lg hover:text-primary hover:underline">Zonasea · Jakarta</a>
+              <p class="font-body text-body-md text-on-surface-muted">Developed core features, fixed bugs and improved the web application.</p>
+            </div>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[41px] top-1.5 w-3.5 h-3.5 rounded-full bg-outline-variant ring-4 ring-surface" aria-hidden="true"></span>
+            <div class="bg-surface-card border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-lg">Software Developer</h3>
+                <span class="chip">Nov 2018 – Feb 2019</span>
+              </div>
+              <a href="https://id.linkedin.com/company/nawatech" target="_blank" rel="noopener" class="self-start py-3 -my-3 font-label text-label-lg hover:text-primary hover:underline">Nawatech · Jakarta</a>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Education: its own block, a different look from the job cards -->
+        <div id="education" class="flex flex-col gap-gutter-md">
+          <h3 class="font-title text-title-lg flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-amber-accent" aria-hidden="true">school</span>Education</h3>
+          <div class="grid md:grid-cols-2 gap-gutter-lg">
+            <a href="https://www.budiluhur.ac.id/" target="_blank" rel="noopener" class="group relative overflow-hidden rounded-xl p-gutter-lg bg-on-primary-container text-white flex flex-col gap-gutter-xs hover:-translate-y-1 transition-transform duration-card-hover">
+              <img src="assets/img/budi-luhur.webp" alt="" width="400" height="400" loading="lazy" class="campus campus-bl">
+              <span class="font-label text-label-sm text-amber-accent">2015 – 2019</span>
+              <h4 class="font-title text-title-lg mt-gutter-sm">Budi Luhur University</h4>
+              <p class="font-body text-body-md text-white/80">Bachelor of Information Systems</p>
+            </a>
+            <a href="https://www.ukm.my/portalukm/" target="_blank" rel="noopener" class="group relative overflow-hidden rounded-xl p-gutter-lg bg-amber-container border-2 border-dashed border-amber-accent/60 flex flex-col gap-gutter-xs hover:-translate-y-1 transition-transform duration-card-hover">
+              <img src="assets/img/ukm.webp" alt="" width="234" height="300" loading="lazy" class="campus">
+              <span class="font-label text-label-sm text-on-surface-muted">2017</span>
+              <h4 class="font-title text-title-lg mt-gutter-sm group-hover:text-primary transition-colors">National University of Malaysia</h4>
+              <p class="font-body text-body-md text-on-surface-muted">Computer Science - <i>Short Semester</i></p>
+            </a>
+          </div>
+        </div>
       </div>
-    </section><!-- End Contact Section -->
+    </section>
 
-  </main><!-- End #main -->
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="heading-contact" class="w-full max-w-6xl mx-auto px-page-margin pt-gutter-lg pb-section">
+      <div class="rounded-xl bg-surface contact-mesh border border-outline-variant p-gutter-lg sm:p-gutter-xl lg:p-12 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-xl">
+          <span class="font-label text-label-sm text-primary-subtle">Open to collaboration</span>
+          <h2 id="heading-contact" class="font-headline text-headline-lg-mobile md:text-headline-lg">Let's talk</h2>
+          <p class="font-body text-body-lg text-on-surface-muted">Need a Mendix app, an SAP integration, or just want to say hi? Send me a message anytime.</p>
+        </div>
+        <div class="flex flex-wrap md:flex-nowrap md:shrink-0 items-center gap-3">
+          <a href="mailto:zacky.hotib@soltius.co.id" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary btn-glow hover:bg-primary-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span class="font-label text-label-lg">Send an email</span>
+          </a>
+          <a href="https://github.com/zackyburhani" target="_blank" rel="noopener" aria-label="GitHub" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card border border-outline-variant shadow-sm hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/zackyburhanihotib/" target="_blank" rel="noopener" aria-label="LinkedIn" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card border border-outline-variant shadow-sm hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.790v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.690 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <div id="preloader"></div>
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <footer class="w-full max-w-6xl mx-auto px-page-margin pb-gutter-xl pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+    <p class="font-label text-label-sm text-on-surface-muted">© <span id="year">2026</span> - Zacky Burhani Hotib.</p>
+    <p class="font-label text-label-sm text-on-surface-muted">Jakarta, Indonesia</p>
+  </footer>
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <!-- Back to top: a little rocket that launches while the page scrolls up -->
+  <button id="to-top" type="button" aria-label="Back to top" title="Back to top"
+          class="fixed bottom-6 right-6 z-50 grid place-items-center w-12 h-12 rounded-full glass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    <svg class="rocket overflow-visible" width="22" height="30" viewBox="0 0 24 32" fill="none" aria-hidden="true">
+      <g class="shake">
+        <g class="flame">
+          <path d="M8.5 22 Q12 34 15.5 22 Z" fill="#E9A23B"/>
+          <path d="M10.3 22 Q12 29 13.7 22 Z" fill="#FFEEDD"/>
+        </g>
+        <path d="M7 15 L3.5 20 V23.5 L7 21.5 Z M17 15 L20.5 20 V23.5 L17 21.5 Z" fill="#E9A23B" stroke="#3D72AD" stroke-width="1.1" stroke-linejoin="round"/>
+        <path d="M12 1 C17 5 18 12 17 22 H7 C6 12 7 5 12 1 Z" fill="#fff" stroke="#3D72AD" stroke-width="1.4" stroke-linejoin="round"/>
+        <circle cx="12" cy="10" r="2.6" fill="#EAF1FF" stroke="#3D72AD" stroke-width="1.2"/>
+      </g>
+    </svg>
+  </button>
+</div>
 
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
+<script>
+  // Details for the three featured projects, opened from their "View details" buttons.
+  // A point is either a sentence or a [name, description] pair.
+  const featured = {
+    wms: { title: 'Warehouse Management System', client: 'PT. Timur Raya Anugerah Damai · Jakarta', date: 'Dec 2025 – May 2026', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7466050745352548352/', stack: ['Mendix', 'SAP Business One'],
+      summary: 'Developed an end-to-end Warehouse Management System (WMS) using Mendix to streamline warehouse operations, improve inventory accuracy and provide real-time inventory visibility.',
+      points: [
+        ['Inbound Management', 'Manages the process of receiving goods from suppliers or other sources.'],
+        ['Outbound Management', 'Manages picking, packing and shipment processes for outgoing goods.'],
+        ['Receiving', 'Records received products, quantities, serial numbers and warehouse locations.'],
+        ['Putaway', 'Manages the placement of received goods into specific warehouse and bin locations.'],
+        ['Picking', 'Manages product picking based on outbound requirements.'],
+        ['Stock Transfer', 'Manages inventory transfers between warehouses and bin locations.'],
+        ['Stock Adjustment', 'Allows authorized users to adjust inventory quantities due to discrepancies, damages or other operational requirements.'],
+        ['Stock Opname', 'Supports physical inventory counting and reconciliation between system stock and actual warehouse stock.'],
+        ['Serial Number & Bin Location Management', 'Provides detailed inventory traceability down to serial number and storage location.'],
+        ['Stock Movement', 'Tracks all inventory movements to provide a complete transaction history.'],
+        ['Stock Card', 'Provides visibility of stock movements, including inbound, outbound and balance.'],
+        ['Inventory Reporting', 'Provides operational reports for inbound, outbound, stock movement, stock balance and inventory reconciliation.'],
+        ['SAP Business One Integration', 'Integrates warehouse transactions with SAP Business One to synchronize inventory and operational data.'],
+      ] },
+    intranet: { title: 'Intranet Portal', client: 'PT. Transportasi Gas Indonesia · Jakarta', date: 'Jul – Aug 2026', stack: ['Mendix', 'Microsoft Entra ID'],
+      summary: 'Developed an enterprise internal platform for PT Transportasi Gas Indonesia (TGI), designed to centralize corporate information and improve employee access to internal resources. Built with a low-code approach and integrated with Microsoft Entra ID and existing on-premises infrastructure.',
+      points: [
+        'Application architecture.',
+        'UI/UX implementation.',
+        'Authentication integration with Microsoft Entra ID.',
+        'Role-based access.',
+        'Enterprise system integration.',
+      ] },
+    pass: { title: 'Permit Approval Safety System (PASS)', client: 'PT Transportasi Gas Indonesia · Jakarta', date: 'Sep – Dec 2025', stack: ['Mendix', 'Docker'],
+      summary: 'Developed a Permit to Work (PTW) application to manage work permit documents, approval workflows, notifications and user delegation.',
+      points: [
+        ['JSA (Job Safety Analysis)', 'Manages the preparation and approval of job safety analysis documents.'],
+        ['Pre-Job', 'Manages pre-job documentation and approval before work execution.'],
+        ['Cold Work Permit', 'Manages permits for work activities that do not involve ignition or high-temperature hazards.'],
+        ['Hot Work Permit', 'Manages permits for activities involving heat, sparks, flames or other ignition sources.'],
+        ['Approval Workflow', 'Provides structured multi-level approval workflows based on document type and business requirements.'],
+        ['Notification System', 'Sends automated notifications for pending approvals, status changes and workflow events.'],
+        ['Delegation System', 'Allows users to delegate their approval responsibilities to authorized users during their absence.'],
+        ['Document & Status Tracking', 'Provides visibility into document status and approval progress.'],
+        ['Role-Based Access', 'Controls access and actions based on user roles and responsibilities.'],
+      ] },
+  };
 
+  // Add or edit projects here, latest end date first. Everything except title, client and date is optional.
+  const projects = [
+    { title: 'Surveyor Application', client: 'PT. Anindya Wiraputra Konsult · Jakarta', date: 'Feb 2023 – Aug 2025', stack: ['Mobile & web', 'SAP Business One'],
+      summary: 'Developed an integrated business application covering the end-to-end process from quotation, marketing order and operations to billing and financial reporting.',
+      points: [
+        ['Quotation (Surat Penawaran)', 'Built the module and connected it with the marketing order process.'],
+        ['Operations', 'Developed operational workflows covering laboratory, marine and general operations activities.'],
+        ['Surveyor Mobile Apps', 'Developed mobile applications for surveyors to support field activities across laboratory and marine operations.'],
+        ['QHSE', 'Implemented operational management features to support compliance and monitoring.'],
+        ['Certificate Issuance', 'Developed the certificate issuance process as part of the operational workflow.'],
+        ['SAP Business One Integration', 'Integrated the application with SAP Business One for business and financial processes.'],
+        ['Proforma Invoice & Invoicing', 'Implemented proforma invoice submission and invoicing workflows, with transactions integrated into SAP Business One.'],
+        ['Financial Reporting', 'Developed reporting features to provide visibility into operational and financial performance.'],
+        ['One Integrated Application', 'Connected operational processes across multiple departments, reducing dependency on separate manual processes.'],
+      ] },
+    { title: 'Used Equipment & Vendor Pre-Selection', client: 'PT. Putra Perkasa Abadi · Jakarta', date: 'Oct – Nov 2024', url: 'https://eproc.ppa.co.id/p/used-equipment' },
+    { title: 'Mendix WMS Implementation', client: 'Belia · Surabaya', date: 'Aug – Sep 2024', stack: ['Mendix'],
+      summary: 'Enhanced and developed a mobile Warehouse Management System (WMS) using Mendix.' },
+    { title: 'Customer Portal', client: 'PT. Unilever Enterprise Indonesia · Jakarta', date: 'Feb – Mar 2023',
+      summary: 'Configured the brief workflow and claim system for the customer portal.' },
+    { title: 'Super Application', client: 'Mind ID Super App · Jakarta', date: 'Dec 2022 – Feb 2023', url: 'https://super.mind.id/', role: 'Technical Developer',
+      points: [
+        'Developed the integration between the mobile and web apps.',
+        'Developed push notifications.',
+        'Developed the main functions of the Super App.',
+      ] },
+    { title: 'SFA Mobile Implementation', client: 'PT. Prakasa Tunggal Indonesia · Bandung', date: 'Aug 2022 – Jan 2023', url: 'https://pti100.apps.ap-2a.mendixcloud.com/', role: 'Technical Developer', stack: ['Mendix', 'SAP Business One'],
+      points: [
+        'Developed all functions in SFA Mobile, including master data and transactions.',
+        'Developed the integration with SAP Business One.',
+        'Developed the mobile app and web administrator.',
+        'Developed a Haversine algorithm to find the nearest customers by distance.',
+        'Created technical documentation.',
+        'Shared technical knowledge with key users.',
+        'Supported go-live and daily maintenance.',
+      ] },
+    { title: 'Software as a Service Portal', client: 'PT. Soltius Indonesia · Jakarta', date: 'Sep – Nov 2022' },
+    { title: 'ABC President Advertising & Promotion Portal', client: 'PT. ABC President Indonesia · Jakarta', date: 'Nov 2021 – Feb 2022', url: 'https://www.soltius.co.id/news/kick-off-meeting-pt-abc-president-centralized-workflow-portal', stack: ['SAP ECC'],
+      summary: 'Developed the claim module and its integration with SAP ECC.' },
+    { title: 'SFA Mobile Implementation', client: 'PT. Timur Raya Anugerah Damai · Jakarta', date: 'Sep – Nov 2021', url: 'https://www.linkedin.com/posts/soltius_trad-mendix-golive-activity-6866273113508864000-ENcz', role: 'Technical Developer Lead', stack: ['Mendix', 'SAP Business One'],
+      points: [
+        'Developed all functions in SFA Mobile, including master data, transactions and reports.',
+        'Developed the integration with SAP Business One.',
+        'Developed the mobile app and web admin.',
+        'Supported go-live and daily maintenance.',
+      ] },
+    { title: 'SFA Mobile Implementation', client: 'PT. Istana Surya Perkasa · Surabaya', date: 'Jun – Aug 2021', url: 'https://www.linkedin.com/posts/soltius_golive-soltiusindonesia-siemensmendix-activity-6823851497567219712-lsKu', role: 'Technical Developer Team Member', stack: ['Mendix'],
+      points: [
+        'Earned Mendix certification.',
+        'Developed SMTP email and reporting.',
+        'Developed push notifications.',
+        'Developed several functions in the mobile app and web admin.',
+        'Provided support and maintenance.',
+      ] },
+    { title: 'QM DSI Mobile Application', client: 'PT Garudafood Putra Putri Jaya Tbk · Pati', date: 'Jul – Aug 2020', stack: ['DSI'],
+      summary: 'Developed the wire screen and upload module based on change requests.' },
+    { title: 'DSI Mobile Implementation', client: 'PT Synnex Metrodata Indonesia · Jakarta', date: 'Nov 2019 – Apr 2020', url: 'https://play.google.com/store/apps/details?id=com.dsiglobal.mobileclient', role: 'Mobility Team Member', stack: ['DSI', 'SQL Server'],
+      points: [
+        'Earned DSI Mobile certification.',
+        'Developed the Sales Activity report for desktop.',
+        'Developed the Sales Activity report for mobile.',
+        'Supported other development functions.',
+        'Integrated the application with SQL Server.',
+        'Supported change requests and maintenance.',
+      ] },
+    { title: 'Zonasea Web Application', client: 'Zonasea · Jakarta', date: 'Sep – Oct 2019', url: 'https://zonasea.com/', role: 'Freelance Developer',
+      points: [
+        'Fixed bugs in several web admin modules.',
+        'Conducted the first release and go-live.',
+        'Enhanced web performance.',
+      ] },
+  ];
+
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const bodyHTML = p => `
+    ${p.role ? `<p class="text-label-lg text-primary-subtle">${esc(p.role)}</p>` : ''}
+    ${p.summary ? `<p class="text-body-md max-w-prose">${esc(p.summary)}</p>` : ''}
+    ${p.points ? `<ul class="points sm:columns-2 gap-x-gutter-xl text-body-md text-on-surface-muted">${p.points.map(x =>
+      `<li>${Array.isArray(x) ? `<b class="block text-on-surface font-semibold">${esc(x[0])}</b>${esc(x[1])}` : esc(x)}</li>`).join('')}</ul>` : ''}
+    ${p.stack ? `<div class="flex flex-wrap gap-gutter-sm">${p.stack.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
+    ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="self-start inline-flex items-center gap-gutter-xs text-label-lg text-primary-subtle hover:underline">Visit link<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span></a>` : ''}`;
+
+  // Project details popup, shared by the featured buttons and the cards below
+  const dlg = document.getElementById('detail');
+  const openDetail = p => {
+    dlg.innerHTML = `<div class="max-h-[85dvh] flex flex-col">
+      <header class="flex items-start justify-between gap-gutter-md p-gutter-lg md:px-gutter-xl border-b border-outline-variant">
+        <div><h3 id="detail-title" class="text-headline-md">${esc(p.title)}</h3><p class="text-body-md text-on-surface-muted">${esc(p.client)}<br>${esc(p.date)}</p></div>
+        <button type="button" data-close aria-label="Close details" class="shrink-0 grid place-items-center w-11 h-11 rounded-full hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span></button>
+      </header><div class="overflow-y-auto overscroll-contain [scrollbar-width:thin] p-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-lg">${bodyHTML(p)}</div></div>`;
+    dlg.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  };
+  document.querySelectorAll('[data-detail]').forEach(b => b.addEventListener('click', () => openDetail(featured[b.dataset.detail])));
+  dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+
+  // Smooth entrance: items fade up as they scroll into view (.r keeps them hidden until then)
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const enter = (el, i = 0) => {
+    el.classList.remove('r');
+    if (!calm) el.animate([{ opacity: 0, transform: 'translateY(32px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 650, delay: i * 70, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' });
+  };
+  const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => { io.unobserve(e.target); enter(e.target, i); }),
+    { rootMargin: '0px 0px -10% 0px' });
+
+  // More projects: pick the year a project ended; cards with details open the popup, cards with only a url are links
+  const yearOf = p => p.date.match(/\d{4}$/)[0];
+  const scrub = document.getElementById('year-scrub'), list = document.getElementById('more-projects');
+  const cardHTML = p => {
+    const more = p.summary || p.points, tag = more ? 'button' : p.url ? 'a' : 'article', live = tag !== 'article';
+    const i = projects.indexOf(p);
+    const attrs = more ? `type="button" data-i="${i}" aria-haspopup="dialog"` : p.url ? `href="${esc(p.url)}" target="_blank" rel="noopener"` : '';
+    return `<${tag} ${attrs} class="tilt group relative h-full text-left bg-surface-card border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <div class="w-full flex items-start justify-between">
+        <span class="font-display text-[44px] leading-none font-extrabold text-outline-variant group-hover:text-primary transition-colors" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+        ${live ? `<span class="material-symbols-outlined text-title-lg text-on-surface-muted group-hover:text-primary group-hover:rotate-90 transition-transform duration-card-hover" aria-hidden="true">${more ? 'add' : 'arrow_outward'}</span>` : ''}
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-lg group-hover:text-primary transition-colors">${esc(p.title)}</h3>
+        <p class="font-body text-body-md text-on-surface-muted">${esc(p.client)}</p>
+      </div>
+      <span class="chip mt-auto self-start">${esc(p.date)}</span>
+    </${tag}>`;
+  };
+  const inYear = y => projects.filter(p => y === 'All' || yearOf(p) === y);
+  const showYear = y => {
+    list.innerHTML = inYear(y).map(cardHTML).join('');
+    scrub.querySelectorAll('button').forEach(b => { const on = b.dataset.y === y; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  };
+  scrub.innerHTML = ['All', ...[...new Set(projects.map(yearOf))].sort().reverse()].map(y => {
+    const n = inYear(y).length;
+    return `<button type="button" data-y="${y}" class="ys"><span>${y}</span><small>${n} project${n > 1 ? 's' : ''}</small></button>`;
+  }).join('');
+  scrub.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { showYear(b.dataset.y); scrub.scrollTo({ left: b.offsetLeft - (scrub.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); [...list.children].forEach((c, i) => enter(c, i)); } });
+  list.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) openDetail(projects[b.dataset.i]); });
+  if (!calm && matchMedia('(hover: hover)').matches) { // spotlight follows the cursor and the card tilts toward it
+    list.addEventListener('pointermove', e => {
+      const c = e.target.closest('.tilt'); if (!c) return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', `${x * 100}%`); c.style.setProperty('--my', `${y * 100}%`);
+      c.style.transform = `perspective(900px) rotateX(${(.5 - y) * 8}deg) rotateY(${(x - .5) * 10}deg) translateY(-4px)`;
+    });
+    list.addEventListener('pointerout', e => { const c = e.target.closest('.tilt'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; });
+  }
+  showYear('All');
+
+  document.querySelectorAll('#about > div > :first-child, #about > div > :last-child > *, section:not(#about) > div > :first-child:has(h2), #projects article, #year-scrub, #more-projects > *, #experience ol > li, #education > h3, #education a, #contact > div')
+    .forEach(el => { el.classList.add('r'); io.observe(el); });
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const workStart = new Date(2019, 9, 1); // October 2019 (months count from 0)
+  document.getElementById('years').textContent = Math.floor((new Date() - workStart) / (365.25 * 864e5));
+
+  // Nav scroll-spy: the pill slides to the section you're reading
+  (() => {
+    const nav = document.getElementById('nav'), ind = document.getElementById('nav-ind');
+    const links = [...nav.querySelectorAll('a')];
+    const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+    let current = null, raf = 0, tops = [], end = 0;
+    const measure = () => { // positions are cached, so scrolling never forces a layout
+      tops = secs.map(s => s.getBoundingClientRect().top + scrollY); end = document.documentElement.scrollHeight - innerHeight - 4;
+    };
+    const show = a => {
+      links.forEach(l => l.classList.toggle('active', l === a));
+      if (!a) { ind.style.opacity = '0'; return; }
+      ind.style.left = `${a.offsetLeft}px`; ind.style.width = `${a.offsetWidth}px`; ind.style.opacity = '1';
+    };
+    const spy = () => {
+      raf = 0;
+      const y = scrollY, line = y + innerHeight * .35;
+      let i = tops.findLastIndex(t => t <= line);
+      if (y >= end) i = secs.length - 1;
+      const a = links[i] || null;
+      if (a !== current) { current = a; show(a); }
+    };
+    addEventListener('scroll', () => { raf ||= requestAnimationFrame(spy); }, { passive: true });
+    addEventListener('resize', () => show(current));
+    document.fonts.ready.then(() => show(current));
+    new ResizeObserver(() => { measure(); spy(); }).observe(document.body);
+  })();
+
+  // Back to top: shows once you're past the hero; click = rocket shakes, puffs smoke, then flies up as the page scrolls
+  (() => {
+    const btn = document.getElementById('to-top'), rocket = btn.querySelector('.rocket');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const toggle = () => btn.classList.toggle('show', scrollY > innerHeight * 0.8);
+    addEventListener('scroll', toggle, { passive: true });
+    toggle();
+
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('launch')) return;
+      if (reduce) { scrollTo({ top: 0, behavior: 'auto' }); return; }
+      btn.classList.add('launch');
+      for (let i = 0; i < 6; i++) { // smoke puffs
+        const s = document.createElement('span');
+        s.className = 'smoke';
+        s.style.setProperty('--dx', `${(Math.random() * 2 - 1) * 22}px`);
+        s.style.animationDelay = `${i * 60}ms`;
+        s.addEventListener('animationend', () => s.remove());
+        btn.append(s);
+      }
+      setTimeout(() => { // liftoff after a short rumble
+        const start = scrollY, t0 = performance.now(), D = Math.min(1500, 700 + start * 0.12);
+        const root = document.documentElement;
+        root.style.scrollBehavior = 'auto'; // we drive the scroll ourselves
+        const fly = rocket.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-innerHeight}px)` }],
+          { duration: D, easing: 'cubic-bezier(.55, 0, .75, .2)', fill: 'forwards' });
+        const tick = now => {
+          const k = Math.min(1, (now - t0) / D), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+          scrollTo(0, start * (1 - e));
+          if (k < 1) return requestAnimationFrame(tick);
+          root.style.scrollBehavior = '';
+          setTimeout(() => { fly.cancel(); btn.classList.remove('launch'); }, 350); // reset once the button has faded out
+        };
+        requestAnimationFrame(tick);
+      }, 380);
+    });
+  })();
+
+  // Paper plane: an endless little world (like the offline T-Rex game). The plane follows the terrain and leaves a fading dashed trail.
+  (() => {
+    const cv = document.getElementById('plane'), g = cv.getContext('2d');
+    const SPEED = 70, DASH = 4; // world px per second, trail sample distance
+    let W = 0, H = 0, x = 0, y = 0, vy = 0, tilt = 0, trail = [];
+    const rnd = i => { const s = Math.sin(i * 127.1) * 43758.5453; return s - Math.floor(s); }; // same place, same scenery
+    const ground = wx => H - 34 - 13 * Math.sin(wx / 95) - 7 * Math.sin(wx / 41 + 1);
+    const CELL = 74;
+    const thing = i => { // what stands in cell i: nothing, a pine or a small warehouse
+      const r = rnd(i), wx = i * CELL + rnd(i + .5) * 34;
+      return r < .3 ? null : { wx, h: r > .86 ? 20 : 18 + r * 22, house: r > .86 };
+    };
+    const top = wx => { // highest point the plane has to clear around wx
+      let t = ground(wx);
+      for (let i = Math.floor((wx - 60) / CELL); i <= (wx + 60) / CELL; i++) {
+        const o = thing(i);
+        if (o) { const near = Math.max(0, 1 - Math.abs(o.wx - wx) / 60); t = Math.min(t, ground(wx) - o.h * near * near * (3 - 2 * near)); }
+      }
+      return t;
+    };
+    const px = () => W * .7; // where the plane sits on screen
+
+    const step = dt => {
+      x += SPEED * dt;
+      const goal = top(x + px() + 22) - Math.max(30, H * .2) + 5 * Math.sin(x / 60);
+      vy += ((goal - y) * 14 - vy * 6) * dt; // soft spring, so it glides instead of snapping
+      y += vy * dt;
+      tilt += (Math.atan2(vy, SPEED) * .8 - tilt) * Math.min(1, dt * 8);
+      const tx = x + px() - 12;
+      if (!trail.length || tx - trail.at(-1).x >= DASH) trail.push({ x: tx, y: y + 1, n: Math.floor(tx / DASH) });
+      while (trail.length && trail[0].x < x - 10) trail.shift();
+    };
+
+    const poly = (pts, fill) => { g.beginPath(); pts.forEach(p => g.lineTo(p[0], p[1])); g.closePath(); g.fillStyle = fill; g.fill(); g.stroke(); };
+    const draw = () => {
+      g.clearRect(0, 0, W, H);
+      g.lineJoin = g.lineCap = 'round';
+      // clouds and far hills move slower than the ground
+      g.fillStyle = '#fff';
+      for (let i = Math.floor((x * .25 - 60) / 130); i * 130 < x * .25 + W + 60; i++) {
+        const cx = i * 130 + rnd(i + 7) * 60 - x * .25, cy = 16 + rnd(i + 9) * H * .28;
+        g.beginPath(); g.arc(cx, cy, 8, 0, 7); g.arc(cx + 11, cy - 5, 10, 0, 7); g.arc(cx + 24, cy, 8, 0, 7); g.rect(cx, cy, 24, 8); g.fill();
+      }
+      g.fillStyle = '#DCE6F1'; g.beginPath(); g.moveTo(0, H);
+      for (let sx = 0; sx <= W + 6; sx += 6) g.lineTo(sx, H - 54 - 16 * Math.sin((sx + x * .5) / 70) - 8 * Math.sin((sx + x * .5) / 31));
+      g.lineTo(W, H); g.fill();
+      // things on the ground
+      g.lineWidth = 1.4;
+      for (let i = Math.floor((x - 30) / CELL); i * CELL < x + W + 30; i++) {
+        const o = thing(i); if (!o) continue;
+        const sx = o.wx - x, b = ground(o.wx) + 2;
+        g.strokeStyle = '#3D72AD';
+        if (o.house) {
+          poly([[sx - 13, b], [sx - 13, b - 12], [sx, b - o.h], [sx + 13, b - 12], [sx + 13, b]], '#FFEEDD');
+          g.fillStyle = '#E9A23B'; g.fillRect(sx - 5, b - 9, 10, 9);
+        } else {
+          g.beginPath(); g.moveTo(sx, b); g.lineTo(sx, b - 6); g.stroke();
+          poly([[sx - 7, b - 5], [sx, b - o.h], [sx + 7, b - 5]], '#EAF1FF');
+        }
+      }
+      // ground line with little marks
+      g.beginPath(); g.moveTo(0, H);
+      for (let sx = 0; sx <= W + 4; sx += 4) g.lineTo(sx, ground(sx + x));
+      g.lineTo(W, H); g.globalCompositeOperation = 'destination-out'; g.fill(); g.globalCompositeOperation = 'source-over'; // cut the far hills off below the ground, keeping the page background
+      g.strokeStyle = '#3D72AD'; g.lineWidth = 1.8; g.beginPath();
+      for (let sx = 0; sx <= W + 4; sx += 4) g.lineTo(sx, ground(sx + x));
+      g.stroke();
+      g.strokeStyle = '#A9BFD6'; g.lineWidth = 1.5; g.beginPath();
+      for (let i = Math.floor(x / 23); i * 23 < x + W; i++) {
+        const wx = i * 23 + rnd(i) * 14, d = 7 + rnd(i + 3) * 14;
+        g.moveTo(wx - x, ground(wx) + d); g.lineTo(wx - x + 2 + rnd(i + 5) * 6, ground(wx) + d);
+      }
+      g.stroke();
+      // trail: dashes stay where they were flown and fade with age
+      g.strokeStyle = '#28609A'; g.lineWidth = 2;
+      for (let k = 1; k < trail.length; k++) {
+        if (trail[k].n % 4 > 1) continue;
+        g.globalAlpha = Math.max(0, 1 - (trail.at(-1).x - trail[k].x) / (px() * .92)) ** 1.4;
+        g.beginPath(); g.moveTo(trail[k - 1].x - x, trail[k - 1].y); g.lineTo(trail[k].x - x, trail[k].y); g.stroke();
+      }
+      g.globalAlpha = 1;
+      // plane
+      g.save(); g.translate(px(), y); g.rotate(tilt); g.strokeStyle = '#28609A'; g.lineWidth = 1.5;
+      poly([[20, 0], [-13, 10], [-6, 1]], '#BFD4EC');
+      poly([[20, 0], [-15, -12], [-6, 1]], '#fff');
+      g.restore();
+    };
+
+    const fit = () => {
+      const r = cv.parentElement.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+      if (!r.width) return;
+      W = cv.parentElement.clientWidth; H = cv.parentElement.clientHeight;
+      cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+      y = H * .4; vy = tilt = 0; trail = [];
+      for (let i = 0; i < 400; i++) step(1 / 60); // start mid-flight, trail included
+      draw();
+    };
+    new ResizeObserver(fit).observe(cv.parentElement);
+    if (calm) return; // reduced motion: one still picture
+    let raf = 0, t0 = 0;
+    const frame = t => { step(Math.min(.05, (t - t0) / 1000)); t0 = t; draw(); raf = requestAnimationFrame(frame); };
+    new IntersectionObserver(es => { // only runs while you can see it
+      cancelAnimationFrame(raf);
+      if (es.at(-1).isIntersecting) { t0 = performance.now(); raf = requestAnimationFrame(frame); }
+    }).observe(cv);
+  })();
+
+  // Lanyard: one braided Verlet cord + rigid card. Swings away from the cursor and can be dragged.
+  (() => {
+    const stage = document.getElementById('badge');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const svg = stage.querySelector('svg'), card = document.getElementById('card');
+    const cord = [...stage.querySelectorAll('[data-cord] path')];
+    const LEN = 350, MID = 0.55, SEGS = 20, ITER = 14, GRAV = 0.45, DAMP = 0.988;
+    const PUSH_R = 210, PUSH = 1.6;
+    const pt = (x, y, w) => ({ x, y, px: x, py: y, w });
+    let C, B, rope, free, anchor, reach, w = 0, K = 1, size = '', last = '', still = 0;
+
+    const init = () => {
+      const r = stage.getBoundingClientRect();
+      K = Math.min(1, r.height / 400, r.width / 250); // the card shrinks on small screens
+      w = r.width / K;
+      if (!w) return; // hidden below the lg breakpoint
+      const h = r.height / K, ext = (r.top + scrollY + 40) / K;
+      const sl = Math.min(240, r.left / K), sr = Math.min(240, (document.documentElement.clientWidth - r.right) / K);
+      Object.assign(svg.style, { left: `${-sl * K}px`, top: `${-ext * K}px`, width: `${(w + sl + sr) * K}px`, height: `${(h + ext) * K}px` });
+      svg.setAttribute('viewBox', `${-sl} ${-ext} ${w + sl + sr} ${h + ext}`);
+      Object.assign(card.style, { width: `${350 * K}px`, height: `${450 * K}px`, transformOrigin: `${175 * K}px ${20 * K}px` }); // origin = the clip
+      still = 0;
+      const ay = -ext - 200; // anchor above the top edge of the page
+      const cx = w / 2, cy = Math.max(30, h / 2 - LEN * MID);
+      C = pt(cx, cy, 0.3);
+      B = pt(cx, cy + LEN, 0.3);
+      B.px -= 16; // initial swing
+      const len = (cy - ay) * 1.03;
+      const pts = Array.from({ length: SEGS }, (_, i) => pt(cx, ay + (cy - ay) * i / SEGS, i ? 1 : 0));
+      pts.push(C);
+      rope = { pts, seg: len / SEGS };
+      free = [...pts.slice(1, -1), C, B];
+      anchor = { x: cx, y: ay };
+      reach = len;
+    };
+
+    const solve = (a, b, len, slack) => {
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-6;
+      if (slack && d <= len) return; // the cord only pulls when taut
+      const ws = a.w + b.w;
+      if (!ws) return;
+      const k = (d - len) / d / ws;
+      a.x += dx * k * a.w; a.y += dy * k * a.w;
+      b.x -= dx * k * b.w; b.y -= dy * k * b.w;
+    };
+
+    const m = { x: -1e4, y: -1e4 };
+    let drag = null;
+    const local = e => { const r = stage.getBoundingClientRect(); m.x = (e.clientX - r.left) / K; m.y = (e.clientY - r.top) / K; still = 0; };
+    addEventListener('pointermove', local, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { m.x = m.y = -1e4; });
+    card.addEventListener('pointerdown', e => {
+      e.preventDefault(); local(e);
+      drag = { ox: C.x - m.x, oy: C.y - m.y };
+      card.classList.add('drag'); card.setPointerCapture(e.pointerId);
+    });
+    const up = () => { drag = null; card.classList.remove('drag'); };
+    card.addEventListener('pointerup', up);
+    card.addEventListener('pointercancel', up);
+
+    const step = () => {
+      for (const p of free) {
+        const vx = (p.x - p.px) * DAMP, vy = (p.y - p.py) * DAMP;
+        p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + GRAV;
+      }
+      if (!drag && !reduce) { // push the card away from the cursor
+        const dx = C.x + (B.x - C.x) * MID - m.x, dy = C.y + (B.y - C.y) * MID - m.y, d = Math.hypot(dx, dy);
+        if (d < PUSH_R && d > 1e-3) { const f = (1 - d / PUSH_R) ** 2 * PUSH; B.x += dx / d * f; C.x += dx / d * f * 0.35; }
+      }
+      for (let it = 0; it < ITER; it++) {
+        for (let j = 0; j < SEGS; j++) solve(rope.pts[j], rope.pts[j + 1], rope.seg, true);
+        solve(C, B, LEN, false);
+        if (drag) {
+          let tx = m.x + drag.ox, ty = m.y + drag.oy;
+          const dx = tx - anchor.x, dy = ty - anchor.y, d = Math.hypot(dx, dy);
+          if (d > reach) { const k = Math.min(reach + (d - reach) * 0.12, reach * 1.08) / d; tx = anchor.x + dx * k; ty = anchor.y + dy * k; }
+          C.x = tx; C.y = ty;
+        }
+      }
+    };
+
+    const f1 = v => v.toFixed(1);
+    const path = pts => {
+      let d = `M${f1(pts[0].x)} ${f1(pts[0].y)}`;
+      for (let i = 1; i < pts.length - 1; i++) d += ` Q${f1(pts[i].x)} ${f1(pts[i].y)} ${f1((pts[i].x + pts[i + 1].x) / 2)} ${f1((pts[i].y + pts[i + 1].y) / 2)}`;
+      const l = pts.at(-1);
+      return `${d} L${f1(l.x)} ${f1(l.y)}`;
+    };
+    const render = () => {
+      const ux = (B.x - C.x) / LEN, uy = (B.y - C.y) / LEN;
+      const t = `translate(${((C.x - 175) * K).toFixed(2)}px, ${((C.y - 20) * K).toFixed(2)}px) rotate(${(Math.atan2(-ux, uy) * 180 / Math.PI).toFixed(3)}deg)`, d = path(rope.pts);
+      if (t + d === last) return; // at rest: nothing to repaint
+      last = t + d;
+      card.style.transform = t;
+      cord.forEach(p => p.setAttribute('d', d));
+    };
+
+    const fit = () => { // phones fire resize when the address bar hides: only rebuild if the stage really changed
+      const s = `${innerWidth} ${stage.clientHeight}`;
+      if (s !== size) { size = s; init(); }
+    };
+    fit();
+    addEventListener('resize', fit);
+    if (reduce) { if (w) { for (let i = 0; i < 300; i++) step(); render(); } return; }
+    let raf = 0;
+    const frame = () => {
+      if (still < 40) { // come to a full stop once the swing is too small to see
+        step(); render();
+        still = !drag && Math.hypot(B.x - B.px, B.y - B.py) < 0.02 && Math.hypot(C.x - C.px, C.y - C.py) < 0.02 ? still + 1 : 0;
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    new IntersectionObserver(es => { // no work at all once the card is off screen
+      cancelAnimationFrame(raf);
+      if (es.at(-1).isIntersecting && w) frame();
+    }).observe(stage);
+  })();
+</script>
 </body>
-
 </html>
