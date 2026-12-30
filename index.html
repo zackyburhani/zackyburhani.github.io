@@ -54,9 +54,11 @@
     #to-top { opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
     #to-top.show { opacity: 1; transform: none; pointer-events: auto; }
     #to-top.launch { pointer-events: none; }
-    #to-top .flame { transform-origin: 12px 23px; transform: scaleY(0); }
+    .rocket .flame { transform-origin: 12px 23px; transform: scaleY(0); }
     #to-top:hover .flame { animation: flicker-s 140ms infinite alternate; }
-    #to-top.launch .flame { animation: flicker 80ms infinite alternate; }
+    .rocket.fly { position: fixed; left: -11px; top: -15px; z-index: 60; pointer-events: none; will-change: transform; }
+    .sparks { position: absolute; z-index: 39; width: 360px; height: 360px; margin: -180px 0 0 -180px; pointer-events: none; }
+    #to-top.launch .flame, .rocket.fly .flame { animation: flicker 80ms infinite alternate; }
     #to-top .shake { transform-box: fill-box; transform-origin: center; }
     #to-top.launch .shake { animation: shake 70ms infinite alternate; }
     @keyframes flicker-s { from { transform: scaleY(.35); } to { transform: scaleY(.6); } }
@@ -715,7 +717,37 @@
     new ResizeObserver(() => { measure(); spy(); }).observe(document.body);
   })();
 
-  // Back to top: shows once you're past the hero; click = rocket shakes, puffs smoke, then flies up as the page scrolls
+  let bumpCard = () => {}; // set by the lanyard below: gives the ID card a push
+
+  // Small thin fireworks in the site's colours: one burst, then two little ones beside it
+  const sparks = (x, y) => {
+    const cv = document.createElement('canvas'), g = cv.getContext('2d'), d = Math.min(2, devicePixelRatio || 1);
+    cv.className = 'sparks'; cv.width = cv.height = 360 * d; cv.style.left = `${x}px`; cv.style.top = `${y}px`;
+    document.getElementById('to-top').parentElement.append(cv); g.scale(d, d); g.lineCap = 'round'; g.lineWidth = 1.6; // in the page wrapper, so the body clips it on phones
+    const colors = ['#3D72AD', '#E9A23B', '#8FB4DC', '#F2A595'], rays = [];
+    [[180, 180, 105, 20, 0], [250, 105, 52, 12, 200], [95, 125, 44, 10, 340]].forEach(([cx, cy, R, n, wait]) => {
+      for (let i = 0; i < n; i++) rays.push({ cx, cy, wait, a: i / n * 6.283 + Math.random() * .12, R: R * (i % 2 ? .62 : 1) * (.9 + Math.random() * .2), color: colors[i % 4], star: i % 4 === 1 });
+    });
+    const t0 = performance.now();
+    const draw = now => {
+      g.clearRect(0, 0, 360, 360);
+      let alive = false;
+      for (const r of rays) {
+        const k = (now - t0 - r.wait) / 1100;
+        if (k < 1) alive = true;
+        if (k <= 0 || k >= 1) continue;
+        const e = 1 - (1 - k) ** 3, tail = Math.max(0, e - .28 * (1 - k)), fall = 22 * k * k, c = Math.cos(r.a), s = Math.sin(r.a);
+        const px = r.cx + c * r.R * e, py = r.cy + s * r.R * e + fall;
+        g.globalAlpha = Math.min(1, (1 - k) * 1.6); g.strokeStyle = g.fillStyle = r.color; g.beginPath();
+        if (r.star) { const z = 4.5 * (1 - k * .5); g.moveTo(px, py - z); g.quadraticCurveTo(px, py, px + z, py); g.quadraticCurveTo(px, py, px, py + z); g.quadraticCurveTo(px, py, px - z, py); g.quadraticCurveTo(px, py, px, py - z); g.fill(); }
+        else { g.moveTo(r.cx + c * r.R * tail, r.cy + s * r.R * tail + fall); g.lineTo(px, py); g.stroke(); }
+      }
+      if (alive) requestAnimationFrame(draw); else cv.remove();
+    };
+    requestAnimationFrame(draw);
+  };
+
+  // Back to top: shows once you're past the hero; click = rocket shakes, puffs smoke, flies up as the page scrolls and bumps into the ID card
   (() => {
     const btn = document.getElementById('to-top'), rocket = btn.querySelector('.rocket');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -739,14 +771,24 @@
         const start = scrollY, t0 = performance.now(), D = Math.min(1500, 700 + start * 0.12);
         const root = document.documentElement;
         root.style.scrollBehavior = 'auto'; // we drive the scroll ourselves
-        const fly = rocket.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-innerHeight}px)` }],
-          { duration: D, easing: 'cubic-bezier(.55, 0, .75, .2)', fill: 'forwards' });
+        // the rocket leaves its button, climbs, then dives into the ID card
+        const T = D + 500, box = rocket.getBoundingClientRect(), x0 = box.left + box.width / 2, y0 = box.top + box.height / 2;
+        const hit = document.querySelector('#card .hit'), ship = rocket.cloneNode(true);
+        ship.classList.add('fly'); document.body.append(ship); rocket.style.visibility = 'hidden';
+        let x = x0, y = y0, turn = 0;
         const tick = now => {
-          const k = Math.min(1, (now - t0) / D), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
-          scrollTo(0, start * (1 - e));
-          if (k < 1) return requestAnimationFrame(tick);
-          root.style.scrollBehavior = '';
-          setTimeout(() => { fly.cancel(); btn.classList.remove('launch'); }, 350); // reset once the button has faded out
+          const t = Math.max(0, now - t0), k = Math.min(1, t / D), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+          if (root.style.scrollBehavior) { scrollTo(0, start * (1 - e)); if (k === 1) root.style.scrollBehavior = ''; }
+          const c = hit.getBoundingClientRect(), up = k < 1 ? scrollY : 0; // while scrolling: aim where the card will be
+          const x3 = c.right - c.width * .1, y3 = c.top + up + c.height * .3, u = Math.min(1, t / T) ** 1.5, v = 1 - u;
+          const nx = v ** 3 * x0 + 3 * v * v * u * x0 + 3 * v * u * u * (x3 + 60) + u ** 3 * x3, ny = v ** 3 * y0 + u ** 3 * y3;
+          if (Math.hypot(nx - x, ny - y) > .5) turn = Math.atan2(nx - x, y - ny);
+          x = nx; y = ny;
+          ship.style.transform = `translate(${x}px, ${y}px) rotate(${turn}rad) scale(${1 + u * .5})`;
+          if (t < T) return requestAnimationFrame(tick);
+          ship.animate([{ opacity: 1 }, { opacity: 0, transform: `${ship.style.transform} scale(.3)` }], { duration: 180, fill: 'forwards' }).onfinish = () => ship.remove();
+          bumpCard(-4); sparks(x + scrollX, y + scrollY);
+          rocket.style.visibility = ''; btn.classList.remove('launch');
         };
         requestAnimationFrame(tick);
       }, 380);
@@ -964,6 +1006,7 @@
     fit();
     addEventListener('resize', fit);
     if (reduce) { if (w) { for (let i = 0; i < 300; i++) step(); render(); } return; }
+    bumpCard = v => { B.px -= v; C.px -= v * .35; still = 0; };
     let raf = 0;
     const frame = () => {
       if (still < 40) { // come to a full stop once the swing is too small to see
