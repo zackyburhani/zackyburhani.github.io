@@ -112,9 +112,7 @@
     .sky { position: relative; flex: 1 1 170px; min-height: 170px; max-height: 300px; width: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
     .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     @media (min-width: 768px) { .sky { max-width: 320px; } }
-    /* Project popup: client logo in the header, fades and glides in and out */
-    .detail-head { display: flex; gap: 20px; min-width: 0; }
-    .detail-head img { flex: none; width: 72px; height: 72px; object-fit: contain; }
+    /* Project popup: fades and glides in and out */
     #detail, #detail::backdrop { opacity: 0; transition: opacity 200ms ease, transform 200ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete; }
     #detail { transform: translateY(28px) scale(.96); }
     #detail[open], #detail[open]::backdrop { opacity: 1; transform: none; transition-duration: 320ms, 480ms, 480ms, 480ms; transition-timing-function: ease, var(--ease); }
@@ -143,9 +141,6 @@
       #contact a { margin-right: -4px; }
       .hero-text > :last-child { gap: 10px; }
       .hero-text > :last-child > a { padding-inline: 18px; }
-      .detail-head { gap: 14px; }
-      .detail-head img { width: 48px; height: 48px; }
-      .detail-head h3 { font-size: 19px; line-height: 26px; }
       .tilt h3 { font-size: 17px; line-height: 24px; }
       .timeline { padding-left: 20px; margin-left: 6px; gap: 20px; }
       .timeline > li > span { left: -29px; }
@@ -605,7 +600,7 @@
   const openDetail = p => {
     dlg.innerHTML = `<div class="max-h-[85dvh] flex flex-col">
       <header class="flex items-start justify-between gap-gutter-md p-gutter-lg md:px-gutter-xl border-b border-outline-variant">
-        <div class="detail-head">${p.logo ? `<img src="${esc(p.logo)}" alt="">` : ''}<div><h3 id="detail-title" class="text-headline-md">${esc(p.title)}</h3><p class="text-body-md text-on-surface-muted">${esc(p.client)}<br>${esc(p.date)}</p>${platformsHTML(p)}</div></div>
+        <div><h3 id="detail-title" class="text-headline-md">${esc(p.title)}</h3><p class="text-body-md text-on-surface-muted">${esc(p.client)}<br>${esc(p.date)}</p>${platformsHTML(p)}</div>
         <button type="button" data-close aria-label="Close details" class="shrink-0 grid place-items-center w-11 h-11 rounded-full hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span></button>
       </header><div class="overflow-y-auto overscroll-contain [scrollbar-width:thin] p-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-lg">${bodyHTML(p)}</div></div>`;
     const root = document.documentElement;
