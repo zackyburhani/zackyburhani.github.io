@@ -78,13 +78,20 @@
     @media (hover: hover) { .tilt:hover { border-color: rgb(61 114 173 / .45); } }
     .tilt::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity 300ms ease; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(61 114 173 / .16), transparent 70%); }
     @media (hover: hover) { .tilt:hover::before { opacity: 1; } }
+    .platforms { display: flex; gap: 10px; margin-top: 4px; color: #526273; }
+    .platforms svg { width: auto; height: 18px; fill: currentColor; }
+    /* Client logo: runs off the bottom right corner of the card, faint */
+    #projects article { position: relative; overflow: hidden; isolation: isolate; }
+    .client-logo { position: absolute; right: -8px; bottom: -24px; z-index: -1; height: 92px; width: auto; max-width: 130px; object-fit: contain; opacity: .18; pointer-events: none; }
+    .client-logo[src*=anindya] { right: -20px; height: 108px; max-width: none; }
+    .client-logo[src*=tgi] { right: 14px; height: 112px; }
     /* Project details popup */
     .points > li { break-inside: avoid; margin-bottom: 12px; padding-left: 16px; position: relative; }
     .points > li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: #E9A23B; }
     #detail::backdrop { background: rgb(24 35 47 / .55); }
-    /* University logo fading into the card corner */
-    .campus { opacity: .55; position: absolute; top: 50%; right: 4px; height: 150px; width: auto; transform: translateY(-50%); pointer-events: none; -webkit-mask-image: linear-gradient(to left, #000 20%, transparent 95%); mask-image: linear-gradient(to left, #000 20%, transparent 95%); }
-    .campus-bl { height: 176px; right: -8px; opacity: .8; background: radial-gradient(closest-side, #fff 83%, transparent 84%); }
+    /* University logo, faint like the client logos */
+    .campus { opacity: .18; position: absolute; top: 50%; right: 4px; height: 150px; width: auto; transform: translateY(-50%); pointer-events: none; }
+    .campus-bl { height: 176px; right: -8px; }
     .detail-btn { margin-top: auto; align-self: flex-start; padding: 12px 20px; border-radius: 9999px; font-size: 14px; line-height: 20px; font-weight: 600; background: #EAF1FF; color: #00325A; transition: background-color 150ms ease, color 150ms ease; }
     @media (hover: hover) { .detail-btn:hover { background: #3D72AD; color: #fff; } }
     .detail-btn:focus-visible { outline: 2px solid #3D72AD; outline-offset: 2px; }
@@ -103,6 +110,16 @@
     .sky { position: relative; flex: 1 1 170px; min-height: 170px; max-height: 300px; width: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
     .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     @media (min-width: 768px) { .sky { max-width: 320px; } }
+    /* Project popup: client logo in the header, fades and glides in and out */
+    .detail-head { display: flex; gap: 20px; min-width: 0; }
+    .detail-head img { flex: none; width: 72px; height: 72px; object-fit: contain; }
+    #detail, #detail::backdrop { opacity: 0; transition: opacity 200ms ease, transform 200ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete; }
+    #detail { transform: translateY(28px) scale(.96); }
+    #detail[open], #detail[open]::backdrop { opacity: 1; transform: none; transition-duration: 320ms, 480ms, 480ms, 480ms; transition-timing-function: ease, var(--ease); }
+    @starting-style { #detail[open] { opacity: 0; transform: translateY(28px) scale(.96); } #detail[open]::backdrop { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { #detail, #detail::backdrop { transition: none !important; } }
+    html { padding-right: var(--sb, 0px); }
+    header.fixed, #to-top { margin-right: var(--sb, 0px); }
     /* Responsive layout. Loaded after Tailwind so it can override utilities. */
     .hero { display: grid; gap: 28px; justify-items: center; }
     .hero-text { align-items: center; text-align: center; }
@@ -124,6 +141,9 @@
       #contact a { margin-right: -4px; }
       .hero-text > :last-child { gap: 10px; }
       .hero-text > :last-child > a { padding-inline: 18px; }
+      .detail-head { gap: 14px; }
+      .detail-head img { width: 48px; height: 48px; }
+      .detail-head h3 { font-size: 19px; line-height: 26px; }
       .tilt h3 { font-size: 17px; line-height: 24px; }
       .timeline { padding-left: 20px; margin-left: 6px; gap: 20px; }
       .timeline > li > span { left: -29px; }
@@ -136,6 +156,8 @@
       .tilt > :first-child > :nth-child(2) { grid-area: 1 / 3; }
       .tilt > :nth-child(2) { grid-area: 1 / 2; }
       .tilt > .chip { grid-area: 2 / 2; justify-self: start; }
+      .client-logo { height: 78px; }
+      .client-logo[src*=anindya] { height: 87px; }
     }
     @media (max-width: 419px) { #nav a { padding-inline: 11px; } }
     @media (max-width: 359px) { #nav a { padding-inline: 9px; font-size: 13px; } }
@@ -294,7 +316,7 @@
               <h3 class="font-headline text-headline-md">Warehouse Management System</h3>
               <p class="font-body text-body-md text-on-surface-muted">End-to-end WMS for PT. Timur Raya Anugerah Damai, with real-time inventory visibility and SAP Business One integration.</p>
               </header>
-              <div class="flex flex-wrap gap-gutter-sm"><span class="chip">Dec 2025 – May 2026</span><span class="chip">Mendix</span><span class="chip">SAP Business One</span></div>
+              <div class="flex flex-wrap gap-gutter-sm"><span class="chip">Dec 2025 – May 2026</span></div>
               <button type="button" data-detail="wms" class="detail-btn">View details</button>
             </div>
           </article>
@@ -304,7 +326,7 @@
             <h3 class="font-title text-title-lg">Intranet Portal</h3>
             <p class="font-body text-body-md text-on-surface-muted">Internal platform for PT. Transportasi Gas Indonesia that centralizes corporate information, with Microsoft Entra ID sign-in and role-based access.</p>
             </header>
-            <div class="flex flex-wrap gap-gutter-sm"><span class="chip">Jul – Aug 2026</span><span class="chip">Mendix</span><span class="chip">Microsoft Entra ID</span></div>
+            <div class="flex flex-wrap gap-gutter-sm"><span class="chip">Jul – Aug 2026</span></div>
             <button type="button" data-detail="intranet" class="detail-btn">View details</button>
           </article>
           <article class="bg-surface-card border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
@@ -313,7 +335,7 @@
             <h3 class="font-title text-title-lg">Permit Approval Safety System (PASS)</h3>
             <p class="font-body text-body-md text-on-surface-muted">Permit to Work application for PT Transportasi Gas Indonesia: permits, multi-level approvals and delegation.</p>
             </header>
-            <div class="flex flex-wrap gap-gutter-sm"><span class="chip">Sep – Dec 2025</span><span class="chip">Mendix</span><span class="chip">Docker</span></div>
+            <div class="flex flex-wrap gap-gutter-sm"><span class="chip">Sep – Dec 2025</span></div>
             <button type="button" data-detail="pass" class="detail-btn">View details</button>
           </article>
         </div>
@@ -386,13 +408,13 @@
         <div id="education" class="flex flex-col gap-gutter-md">
           <h3 class="font-title text-title-lg flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-amber-accent" aria-hidden="true">school</span>Education</h3>
           <div class="grid md:grid-cols-2 gap-gutter-lg">
-            <a href="https://www.budiluhur.ac.id/" target="_blank" rel="noopener" class="group relative overflow-hidden rounded-xl p-gutter-lg bg-on-primary-container text-white flex flex-col gap-gutter-xs hover:-translate-y-1 transition-transform duration-card-hover">
+            <a href="https://www.budiluhur.ac.id/" target="_blank" rel="noopener" class="group relative overflow-hidden rounded-xl p-gutter-lg bg-surface-card border-2 border-outline-variant flex flex-col gap-gutter-xs hover:-translate-y-1 transition-transform duration-card-hover">
               <img src="assets/img/budi-luhur.webp" alt="" width="400" height="400" loading="lazy" class="campus campus-bl">
-              <span class="font-label text-label-sm text-amber-accent">2015 – 2019</span>
-              <h4 class="font-title text-title-lg mt-gutter-sm">Budi Luhur University</h4>
-              <p class="font-body text-body-md text-white/80">Bachelor of Information Systems</p>
+              <span class="font-label text-label-sm text-on-surface-muted">2015 – 2019</span>
+              <h4 class="font-title text-title-lg mt-gutter-sm group-hover:text-primary transition-colors">Budi Luhur University</h4>
+              <p class="font-body text-body-md text-on-surface-muted">Bachelor of Information Systems</p>
             </a>
-            <a href="https://www.ukm.my/portalukm/" target="_blank" rel="noopener" class="group relative overflow-hidden rounded-xl p-gutter-lg bg-amber-container border-2 border-dashed border-amber-accent/60 flex flex-col gap-gutter-xs hover:-translate-y-1 transition-transform duration-card-hover">
+            <a href="https://www.ukm.my/portalukm/" target="_blank" rel="noopener" class="group relative overflow-hidden rounded-xl p-gutter-lg bg-amber-container border-2 border-amber-accent/60 flex flex-col gap-gutter-xs hover:-translate-y-1 transition-transform duration-card-hover">
               <img src="assets/img/ukm.webp" alt="" width="234" height="300" loading="lazy" class="campus">
               <span class="font-label text-label-sm text-on-surface-muted">2017</span>
               <h4 class="font-title text-title-lg mt-gutter-sm group-hover:text-primary transition-colors">National University of Malaysia</h4>
@@ -453,7 +475,7 @@
   // Details for the three featured projects, opened from their "View details" buttons.
   // A point is either a sentence or a [name, description] pair.
   const featured = {
-    wms: { title: 'Warehouse Management System', client: 'PT. Timur Raya Anugerah Damai · Jakarta', date: 'Dec 2025 – May 2026', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7466050745352548352/', stack: ['Mendix', 'SAP Business One'],
+    wms: { title: 'Warehouse Management System', client: 'PT. Timur Raya Anugerah Damai · Jakarta', date: 'Dec 2025 – May 2026', logo: 'assets/img/trad.webp', platforms: ['mendix', 'sap'], url: 'https://www.linkedin.com/feed/update/urn:li:activity:7466050745352548352/', stack: ['Mendix', 'SAP Business One'],
       summary: 'Developed an end-to-end Warehouse Management System (WMS) using Mendix to streamline warehouse operations, improve inventory accuracy and provide real-time inventory visibility.',
       points: [
         ['Inbound Management', 'Manages the process of receiving goods from suppliers or other sources.'],
@@ -470,7 +492,7 @@
         ['Inventory Reporting', 'Provides operational reports for inbound, outbound, stock movement, stock balance and inventory reconciliation.'],
         ['SAP Business One Integration', 'Integrates warehouse transactions with SAP Business One to synchronize inventory and operational data.'],
       ] },
-    intranet: { title: 'Intranet Portal', client: 'PT. Transportasi Gas Indonesia · Jakarta', date: 'Jul – Aug 2026', stack: ['Mendix', 'Microsoft Entra ID'],
+    intranet: { title: 'Intranet Portal', client: 'PT. Transportasi Gas Indonesia · Jakarta', date: 'Jul – Aug 2026', logo: 'assets/img/tgi.webp', platforms: ['mendix'], stack: ['Mendix', 'Microsoft Entra ID'],
       summary: 'Developed an enterprise internal platform for PT Transportasi Gas Indonesia (TGI), designed to centralize corporate information and improve employee access to internal resources. Built with a low-code approach and integrated with Microsoft Entra ID and existing on-premises infrastructure.',
       points: [
         'Application architecture.',
@@ -479,7 +501,7 @@
         'Role-based access.',
         'Enterprise system integration.',
       ] },
-    pass: { title: 'Permit Approval Safety System (PASS)', client: 'PT Transportasi Gas Indonesia · Jakarta', date: 'Sep – Dec 2025', stack: ['Mendix', 'Docker'],
+    pass: { title: 'Permit Approval Safety System (PASS)', client: 'PT Transportasi Gas Indonesia · Jakarta', date: 'Sep – Dec 2025', logo: 'assets/img/tgi.webp', platforms: ['mendix'], stack: ['Mendix', 'Docker'],
       summary: 'Developed a Permit to Work (PTW) application to manage work permit documents, approval workflows, notifications and user delegation.',
       points: [
         ['JSA (Job Safety Analysis)', 'Manages the preparation and approval of job safety analysis documents.'],
@@ -496,7 +518,7 @@
 
   // Add or edit projects here, latest end date first. Everything except title, client and date is optional.
   const projects = [
-    { title: 'Surveyor Application', client: 'PT. Anindya Wiraputra Konsult · Jakarta', date: 'Feb 2023 – Aug 2025', stack: ['Mobile & web', 'SAP Business One'],
+    { title: 'Surveyor Application', client: 'PT. Anindya Wiraputra Konsult · Jakarta', date: 'Feb 2023 – Aug 2025', logo: 'assets/img/anindya.webp', platforms: ['mendix', 'android', 'ios', 'sap'], stack: ['Mobile & web', 'SAP Business One'],
       summary: 'Developed an integrated business application covering the end-to-end process from quotation, marketing order and operations to billing and financial reporting.',
       points: [
         ['Quotation (Surat Penawaran)', 'Built the module and connected it with the marketing order process.'],
@@ -509,18 +531,18 @@
         ['Financial Reporting', 'Developed reporting features to provide visibility into operational and financial performance.'],
         ['One Integrated Application', 'Connected operational processes across multiple departments, reducing dependency on separate manual processes.'],
       ] },
-    { title: 'Used Equipment & Vendor Pre-Selection', client: 'PT. Putra Perkasa Abadi · Jakarta', date: 'Oct – Nov 2024', url: 'https://eproc.ppa.co.id/p/used-equipment' },
-    { title: 'Mendix WMS Implementation', client: 'Belia · Surabaya', date: 'Aug – Sep 2024', stack: ['Mendix'],
+    { title: 'Used Equipment & Vendor Pre-Selection', client: 'PT. Putra Perkasa Abadi · Jakarta', date: 'Oct – Nov 2024', logo: 'assets/img/ppa.webp', platforms: ['mendix'], url: 'https://eproc.ppa.co.id/p/used-equipment' },
+    { title: 'Mendix WMS Implementation', client: 'Belia · Surabaya', date: 'Aug – Sep 2024', logo: 'assets/img/belia.webp', platforms: ['mendix', 'android'], stack: ['Mendix'],
       summary: 'Enhanced and developed a mobile Warehouse Management System (WMS) using Mendix.' },
-    { title: 'Customer Portal', client: 'PT. Unilever Enterprise Indonesia · Jakarta', date: 'Feb – Mar 2023',
+    { title: 'Customer Portal', client: 'PT. Unilever Enterprise Indonesia · Jakarta', date: 'Feb – Mar 2023', logo: 'assets/img/unilever.webp', platforms: ['mendix', 'sap'],
       summary: 'Configured the brief workflow and claim system for the customer portal.' },
-    { title: 'Super Application', client: 'Mind ID Super App · Jakarta', date: 'Dec 2022 – Feb 2023', url: 'https://super.mind.id/', role: 'Technical Developer',
+    { title: 'Super Application', client: 'Mind ID Super App · Jakarta', date: 'Dec 2022 – Feb 2023', logo: 'assets/img/mind-id.webp', platforms: ['mendix', 'android', 'ios'], url: 'https://super.mind.id/', role: 'Technical Developer',
       points: [
         'Developed the integration between the mobile and web apps.',
         'Developed push notifications.',
         'Developed the main functions of the Super App.',
       ] },
-    { title: 'SFA Mobile Implementation', client: 'PT. Prakasa Tunggal Indonesia · Bandung', date: 'Aug 2022 – Jan 2023', url: 'https://pti100.apps.ap-2a.mendixcloud.com/', role: 'Technical Developer', stack: ['Mendix', 'SAP Business One'],
+    { title: 'SFA Mobile Implementation', client: 'PT. Prakasa Tunggal Indonesia · Bandung', date: 'Aug 2022 – Jan 2023', logo: 'assets/img/pti.webp', platforms: ['mendix', 'android', 'sap'], role: 'Technical Developer', stack: ['Mendix', 'SAP Business One'],
       points: [
         'Developed all functions in SFA Mobile, including master data and transactions.',
         'Developed the integration with SAP Business One.',
@@ -530,17 +552,17 @@
         'Shared technical knowledge with key users.',
         'Supported go-live and daily maintenance.',
       ] },
-    { title: 'Software as a Service Portal', client: 'PT. Soltius Indonesia · Jakarta', date: 'Sep – Nov 2022' },
-    { title: 'ABC President Advertising & Promotion Portal', client: 'PT. ABC President Indonesia · Jakarta', date: 'Nov 2021 – Feb 2022', url: 'https://www.soltius.co.id/news/kick-off-meeting-pt-abc-president-centralized-workflow-portal', stack: ['SAP ECC'],
+    { title: 'Software as a Service Portal', client: 'PT. Soltius Indonesia · Jakarta', date: 'Sep – Nov 2022', logo: 'assets/img/soltius.webp', platforms: ['mendix'] },
+    { title: 'Advertising & Promotion Portal', client: 'PT. ABC President Indonesia · Jakarta', date: 'Nov 2021 – Feb 2022', logo: 'assets/img/abc-president.webp', platforms: ['mendix', 'sap'], url: 'https://www.soltius.co.id/news/kick-off-meeting-pt-abc-president-centralized-workflow-portal', stack: ['SAP ECC'],
       summary: 'Developed the claim module and its integration with SAP ECC.' },
-    { title: 'SFA Mobile Implementation', client: 'PT. Timur Raya Anugerah Damai · Jakarta', date: 'Sep – Nov 2021', url: 'https://www.linkedin.com/posts/soltius_trad-mendix-golive-activity-6866273113508864000-ENcz', role: 'Technical Developer Lead', stack: ['Mendix', 'SAP Business One'],
+    { title: 'SFA Mobile Implementation', client: 'PT. Timur Raya Anugerah Damai · Jakarta', date: 'Sep – Nov 2021', logo: 'assets/img/trad.webp', platforms: ['mendix', 'android', 'sap'], url: 'https://www.linkedin.com/posts/soltius_trad-mendix-golive-activity-6866273113508864000-ENcz', role: 'Technical Developer Lead', stack: ['Mendix', 'SAP Business One'],
       points: [
         'Developed all functions in SFA Mobile, including master data, transactions and reports.',
         'Developed the integration with SAP Business One.',
         'Developed the mobile app and web admin.',
         'Supported go-live and daily maintenance.',
       ] },
-    { title: 'SFA Mobile Implementation', client: 'PT. Istana Surya Perkasa · Surabaya', date: 'Jun – Aug 2021', url: 'https://www.linkedin.com/posts/soltius_golive-soltiusindonesia-siemensmendix-activity-6823851497567219712-lsKu', role: 'Technical Developer Team Member', stack: ['Mendix'],
+    { title: 'SFA Mobile Implementation', client: 'PT. Istana Surya Perkasa · Surabaya', date: 'Jun – Aug 2021', logo: 'assets/img/istana-diesel.webp', platforms: ['mendix', 'android', 'sap'], url: 'https://www.linkedin.com/posts/soltius_golive-soltiusindonesia-siemensmendix-activity-6823851497567219712-lsKu', role: 'Technical Developer Team Member', stack: ['Mendix'],
       points: [
         'Earned Mendix certification.',
         'Developed SMTP email and reporting.',
@@ -548,9 +570,9 @@
         'Developed several functions in the mobile app and web admin.',
         'Provided support and maintenance.',
       ] },
-    { title: 'QM DSI Mobile Application', client: 'PT Garudafood Putra Putri Jaya Tbk · Pati', date: 'Jul – Aug 2020', stack: ['DSI'],
+    { title: 'QM DSI Mobile Application', client: 'PT Garudafood Putra Putri Jaya Tbk · Pati', date: 'Jul – Aug 2020', logo: 'assets/img/garudafood.webp', platforms: ['web', 'android', 'sap'], stack: ['DSI'],
       summary: 'Developed the wire screen and upload module based on change requests.' },
-    { title: 'DSI Mobile Implementation', client: 'PT Synnex Metrodata Indonesia · Jakarta', date: 'Nov 2019 – Apr 2020', url: 'https://play.google.com/store/apps/details?id=com.dsiglobal.mobileclient', role: 'Mobility Team Member', stack: ['DSI', 'SQL Server'],
+    { title: 'DSI Mobile Implementation', client: 'PT Synnex Metrodata Indonesia · Jakarta', date: 'Nov 2019 – Apr 2020', logo: 'assets/img/synnex.webp', platforms: ['web', 'android', 'sap'], url: 'https://play.google.com/store/apps/details?id=com.dsiglobal.mobileclient', role: 'Mobility Team Member', stack: ['DSI', 'SQL Server'],
       points: [
         'Earned DSI Mobile certification.',
         'Developed the Sales Activity report for desktop.',
@@ -559,7 +581,7 @@
         'Integrated the application with SQL Server.',
         'Supported change requests and maintenance.',
       ] },
-    { title: 'Zonasea Web Application', client: 'Zonasea · Jakarta', date: 'Sep – Oct 2019', url: 'https://zonasea.com/', role: 'Freelance Developer',
+    { title: 'Zonasea Web Application', client: 'Zonasea · Jakarta', date: 'Sep – Oct 2019', logo: 'assets/img/zonasea.webp', platforms: ['web'], url: 'https://zonasea.com/', role: 'Freelance Developer',
       points: [
         'Fixed bugs in several web admin modules.',
         'Conducted the first release and go-live.',
@@ -581,14 +603,16 @@
   const openDetail = p => {
     dlg.innerHTML = `<div class="max-h-[85dvh] flex flex-col">
       <header class="flex items-start justify-between gap-gutter-md p-gutter-lg md:px-gutter-xl border-b border-outline-variant">
-        <div><h3 id="detail-title" class="text-headline-md">${esc(p.title)}</h3><p class="text-body-md text-on-surface-muted">${esc(p.client)}<br>${esc(p.date)}</p></div>
+        <div class="detail-head">${p.logo ? `<img src="${esc(p.logo)}" alt="">` : ''}<div><h3 id="detail-title" class="text-headline-md">${esc(p.title)}</h3><p class="text-body-md text-on-surface-muted">${esc(p.client)}<br>${esc(p.date)}</p>${platformsHTML(p)}</div></div>
         <button type="button" data-close aria-label="Close details" class="shrink-0 grid place-items-center w-11 h-11 rounded-full hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span></button>
       </header><div class="overflow-y-auto overscroll-contain [scrollbar-width:thin] p-gutter-lg md:px-gutter-xl flex flex-col gap-gutter-lg">${bodyHTML(p)}</div></div>`;
+    const root = document.documentElement;
+    root.style.setProperty('--sb', `${innerWidth - root.clientWidth}px`); // keep the scrollbar's space, so the page doesn't jump
+    root.style.overflow = 'hidden';
     dlg.showModal();
-    document.documentElement.style.overflow = 'hidden';
   };
   document.querySelectorAll('[data-detail]').forEach(b => b.addEventListener('click', () => openDetail(featured[b.dataset.detail])));
-  dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; document.documentElement.style.removeProperty('--sb'); });
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
 
   // Smooth entrance: items fade up as they scroll into view (.r keeps them hidden until then)
@@ -604,11 +628,24 @@
   // More projects: pick the year a project ended; cards with details open the popup, cards with only a url are links
   const yearOf = p => p.date.match(/\d{4}$/)[0];
   const scrub = document.getElementById('year-scrub'), list = document.getElementById('more-projects');
+  const platformIcons = { // name, icon path, viewBox if not 24x24
+    web: ['Web', '<path fill="none" stroke="currentColor" stroke-width="2" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM2 12h20M12 2c5.500 5.500 5.500 14.500 0 20M12 2c-5.500 5.500-5.500 14.500 0 20"/>'],
+    android: ['Android', '<path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/>'],
+    ios: ['iOS', '<path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>'],
+    mendix: ['Mendix', '<path fill-rule="evenodd" d="M8.2 10.26h16a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-16a4 4 0 0 1-4-4v-16a4 4 0 0 1 4-4ZM12.796 19.5976C13.1493 18.8618 14.0536 18.2109 15.3959 18.2109C17.8262 18.2109 18.2642 20.2061 18.2642 21.0409V26.0181L20.6387 22.3002L18.3073 18.3807H21.0343L22.193 20.8004L23.3516 18.3807H26.0786L23.7472 22.3002L26.3047 26.3047H23.5494L22.193 23.8001L20.8365 26.3047L15.9187 26.3047V21.9324C15.9187 20.6872 15.4948 20.291 14.7601 20.291C13.771 20.291 13.333 21.1258 13.333 22.3569V26.3047H11.0016V21.9324C11.0016 20.6872 10.5777 20.291 9.84293 20.291C8.85387 20.291 8.41584 21.14 8.41584 22.3569V26.3047H6.07031V18.3807H7.93544L8.0626 19.4278H8.105C8.64192 18.5788 9.40493 18.2109 10.3799 18.2109C11.5809 18.2109 12.3863 18.8335 12.7536 19.5976H12.796Z"/>', '4.2 10.26 24 24'],
+    sap: ['SAP', '<path d="M0 6.064v11.872h12.13L24 6.064zm3.264 2.208h.005c.863.001 1.915.245 2.676.633l-.82 1.43c-.835-.404-1.255-.442-1.73-.467-.708-.038-1.064.215-1.069.488-.007.332.669.633 1.305.838.964.306 2.19.715 2.377 1.9L7.77 8.437h2.046l2.064 5.576-.007-5.575h2.37c2.257 0 3.318.764 3.318 2.519 0 1.575-1.09 2.514-2.936 2.514h-.763l-.01 2.094-3.588-.003-.25-.908c-.37.122-.787.189-1.23.189-.456 0-.885-.071-1.263-.2l-.358.919-2 .006.09-.462c-.029.025-.057.05-.087.074-.535.43-1.208.629-2.037.644l-.213.002a5.075 5.075 0 0 1-2.581-.675l.73-1.448c.79.467 1.286.572 1.956.558.347-.007.598-.07.761-.239a.557.557 0 0 0 .156-.369c.007-.376-.53-.553-1.185-.756-.531-.164-1.135-.389-1.606-.735-.559-.41-.825-.924-.812-1.65a1.99 1.99 0 0 1 .566-1.377c.519-.537 1.357-.863 2.363-.863zm10.597 1.67v1.904h.521c.694 0 1.247-.23 1.248-.964 0-.709-.554-.94-1.248-.94zm-5.087.767l-.748 2.362c.223.085.481.133.757.133.268 0 .52-.047.742-.126l-.736-2.37z"/>', '0 4.3 24 15.4'], // wide logo: own viewBox
+  };
+  const platformsHTML = p => p.platforms ? `<span class="platforms" role="img" aria-label="Works with: ${p.platforms.map(k => platformIcons[k][0]).join(', ')}">${p.platforms.map(k => `<svg viewBox="${platformIcons[k][2] || '0 0 24 24'}"><title>${platformIcons[k][0]}</title>${platformIcons[k][1]}</svg>`).join('')}</span>` : '';
+  const logoHTML = p => p.logo ? `<img src="${esc(p.logo)}" alt="" class="client-logo">` : '';
+  document.querySelectorAll('#projects [data-detail]').forEach(b => { // the featured cards get the same icons and logo
+    const p = featured[b.dataset.detail], card = b.closest('article');
+    card.querySelector('header').insertAdjacentHTML('beforeend', platformsHTML(p)); card.insertAdjacentHTML('beforeend', logoHTML(p));
+  });
   const cardHTML = p => {
     const more = p.summary || p.points, tag = more ? 'button' : p.url ? 'a' : 'article', live = tag !== 'article';
     const i = projects.indexOf(p);
     const attrs = more ? `type="button" data-i="${i}" aria-haspopup="dialog"` : p.url ? `href="${esc(p.url)}" target="_blank" rel="noopener"` : '';
-    return `<${tag} ${attrs} class="tilt group relative h-full text-left bg-surface-card border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    return `<${tag} ${attrs} class="tilt group relative overflow-hidden h-full text-left bg-surface-card border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
       <div class="w-full flex items-start justify-between">
         <span class="font-display text-[44px] leading-none font-extrabold text-outline-variant group-hover:text-primary transition-colors" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
         ${live ? `<span class="material-symbols-outlined text-title-lg text-on-surface-muted group-hover:text-primary group-hover:rotate-90 transition-transform duration-card-hover" aria-hidden="true">${more ? 'add' : 'arrow_outward'}</span>` : ''}
@@ -616,8 +653,10 @@
       <div class="flex flex-col gap-gutter-xs">
         <h3 class="font-title text-title-lg group-hover:text-primary transition-colors">${esc(p.title)}</h3>
         <p class="font-body text-body-md text-on-surface-muted">${esc(p.client)}</p>
+        ${platformsHTML(p)}
       </div>
       <span class="chip mt-auto self-start">${esc(p.date)}</span>
+      ${logoHTML(p)}
     </${tag}>`;
   };
   const inYear = y => projects.filter(p => y === 'All' || yearOf(p) === y);
