@@ -1,0 +1,153 @@
+/* Hand-written styles. Loaded after tailwind.css, so they can override its utilities. */
+html { overflow-x: hidden; } body { overflow-x: clip; } /* the swinging card may never widen the page on phones */
+:root { --ease: cubic-bezier(0.23, 1, 0.32, 1); }
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+.contact-mesh {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(242, 165, 149, 0.32), transparent 50%),
+    radial-gradient(circle at 90% 100%, rgba(120, 163, 214, 0.4), transparent 55%);
+}
+/* Decorative blobs behind the page */
+body::before, body::after { content: ""; position: fixed; z-index: -1; width: 60vmax; height: 60vmax; border-radius: 50%; pointer-events: none; }
+body::before, body::after, header.fixed { will-change: transform; } /* own layers: no repaint while scrolling */
+body::before { top: -25vmax; left: -20vmax; background: radial-gradient(circle, rgb(120 163 214 / .35), transparent 62%); }
+body::after { bottom: -30vmax; right: -20vmax; background: radial-gradient(circle, rgb(233 162 59 / .18), transparent 62%); }
+.glass { background: linear-gradient(180deg, rgb(255 255 255 / .97), rgb(255 255 255 / .9)); border: 1px solid rgb(255 255 255 / .8);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 .5px rgb(24 35 47 / .08), 0 4px 14px -6px rgb(24 35 47 / .18); }
+.btn-glow { box-shadow: 0 8px 20px -10px #3D72AD; transition: transform 200ms var(--ease), box-shadow 200ms ease, background-color 150ms ease; }
+.btn-glow:hover { box-shadow: 0 14px 28px -10px #3D72AD; }
+a:active { transform: scale(.97); }
+.pulse { animation: pulse 2s var(--ease) infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 4px #EAF1FF, 0 0 0 4px rgb(61 114 173 / .5); } 70%, 100% { box-shadow: 0 0 0 4px #EAF1FF, 0 0 0 12px rgb(61 114 173 / 0); } }
+/* Nav: sliding active indicator */
+#nav-ind { transition: left 460ms cubic-bezier(.3, 1.25, .6, 1), width 460ms cubic-bezier(.3, 1.25, .6, 1), opacity 200ms ease; }
+#nav a { transition: color 250ms ease; }
+#nav a.active { color: #fff; }
+/* Entrance: the hero rises on load, .r items when they scroll into view (see script) */
+.rise > * { animation: rise 900ms var(--ease) backwards; }
+.rise > :nth-child(2) { animation-delay: 90ms; } .rise > :nth-child(3) { animation-delay: 180ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+.r { opacity: 0; }
+@media print { .r { opacity: 1; } }
+/* Lanyard */
+#badge svg { position: absolute; overflow: visible; pointer-events: none; fill: none; }
+#card { left: 0; top: 0; will-change: transform; }
+#card, #card .hit { touch-action: pan-y; } /* swiping up or down on the card still scrolls the page */
+#card .hit { pointer-events: auto; cursor: grab; }
+#card.drag .hit { cursor: grabbing; }
+section[id] { scroll-margin-top: 96px; }
+/* Back-to-top rocket */
+#to-top { opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
+#to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+#to-top.launch { pointer-events: none; }
+.rocket .flame { transform-origin: 12px 23px; transform: scaleY(0); }
+#to-top:hover .flame { animation: flicker-s 140ms infinite alternate; }
+.rocket.fly { position: fixed; left: -11px; top: -15px; z-index: 60; pointer-events: none; will-change: transform; }
+.sparks { position: absolute; z-index: 39; width: 360px; height: 360px; margin: -180px 0 0 -180px; pointer-events: none; }
+#to-top.launch .flame, .rocket.fly .flame { animation: flicker 80ms infinite alternate; }
+#to-top .shake { transform-box: fill-box; transform-origin: center; }
+#to-top.launch .shake { animation: shake 70ms infinite alternate; }
+@keyframes flicker-s { from { transform: scaleY(.35); } to { transform: scaleY(.6); } }
+@keyframes flicker { from { transform: scaleY(.85); } to { transform: scaleY(1.25); } }
+@keyframes shake { from { transform: translateX(-1px) rotate(-3deg); } to { transform: translateX(1px) rotate(3deg); } }
+.smoke { position: absolute; left: 50%; bottom: 4px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #D6DFEA; pointer-events: none;
+  animation: smoke 800ms ease-out forwards; }
+@keyframes smoke { to { transform: translate(var(--dx), 16px) scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .r { opacity: 1; } .rise > * { animation: none; } .ys, .tilt { transition: none; } .pulse { animation: none; } #nav-ind { transition: none; } }
+/* More projects: year buttons on a rail + spotlight/tilt cards */
+#year-scrub { position: relative; display: flex; gap: 10px; overflow-x: auto; padding: 8px 2px; scrollbar-width: none; }
+#year-scrub::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #D6DFEA, #3D72AD 50%, #E9A23B); }
+.ys { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; min-width: 92px; padding: 10px 16px 8px; border-radius: 16px; background: #fff; border: 1px solid #D6DFEA; font-size: 14px; line-height: 18px; font-weight: 700; color: #526273; transition: transform 300ms var(--ease), background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.ys small { font-size: 12px; font-weight: 500; }
+@media (hover: hover) { .ys:hover { color: #28609A; border-color: #3D72AD; transform: translateY(-2px); } }
+.ys.on { background: #3D72AD; border-color: #3D72AD; color: #fff; transform: translateY(-4px); }
+.ys:focus-visible { outline: 2px solid #28609A; outline-offset: 2px; }
+.tilt { isolation: isolate; transition: transform 350ms var(--ease), border-color 300ms ease; }
+@media (hover: hover) { .tilt:hover { border-color: rgb(61 114 173 / .45); } }
+.tilt::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity 300ms ease; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(61 114 173 / .16), transparent 70%); }
+@media (hover: hover) { .tilt:hover::before { opacity: 1; } }
+.platforms { display: flex; gap: 10px; margin-top: 4px; color: #526273; }
+.platforms svg { width: auto; height: 18px; fill: currentColor; }
+/* Client logo: runs off the bottom right corner of the card, faint */
+#projects article { position: relative; overflow: hidden; isolation: isolate; }
+.client-logo { position: absolute; right: -8px; bottom: -24px; z-index: -1; height: 92px; width: auto; max-width: 130px; object-fit: contain; opacity: .18; pointer-events: none; }
+.client-logo[src*=anindya] { right: -20px; height: 108px; max-width: none; }
+.client-logo[src*=tgi] { right: 14px; height: 112px; }
+/* Project details popup */
+.points > li { break-inside: avoid; margin-bottom: 12px; padding-left: 16px; position: relative; }
+.points > li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: #E9A23B; }
+#detail::backdrop { background: rgb(24 35 47 / .55); }
+/* University logo, faint like the client logos */
+.campus { opacity: .18; position: absolute; top: 50%; right: 4px; height: 150px; width: auto; transform: translateY(-50%); pointer-events: none; }
+.campus-bl { height: 176px; right: -8px; }
+.detail-btn { margin-top: auto; align-self: flex-start; padding: 12px 20px; border-radius: 9999px; font-size: 14px; line-height: 20px; font-weight: 600; background: #EAF1FF; color: #00325A; transition: background-color 150ms ease, color 150ms ease; }
+@media (hover: hover) { .detail-btn:hover { background: #3D72AD; color: #fff; } }
+.detail-btn:focus-visible { outline: 2px solid #3D72AD; outline-offset: 2px; }
+/* Skills: one row that scrolls sideways, fading out at the right edge */
+#about > div > * { min-width: 0; }
+#about li > .material-symbols-outlined { flex: none; }
+.skills { display: flex; gap: 8px; overflow-x: auto; padding: 8px 48px 12px 2px; scrollbar-width: thin; scrollbar-color: #3D72AD transparent; -webkit-mask-image: linear-gradient(to left, transparent, #000 48px); mask-image: linear-gradient(to left, transparent, #000 48px); }
+.skills .chip { flex: none; }
+.skills:focus-visible { outline: 2px solid #3D72AD; border-radius: 8px; }
+.chip { font-size: 12px; line-height: 16px; font-weight: 600; padding: 4px 12px; border-radius: 9999px; background: #ECF1F6; color: #526273; border: 1px solid #D6DFEA; }
+
+/* About: photo on top, the paper plane scene fills the space under it */
+.about-side { display: flex; flex-direction: column; gap: 20px; }
+.sky { position: relative; flex: 1 1 170px; min-height: 170px; max-height: 300px; width: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (min-width: 768px) { .sky { max-width: 320px; } }
+/* Project popup: fades and glides in and out */
+#detail, #detail::backdrop { opacity: 0; transition: opacity 200ms ease, transform 200ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete; }
+#detail { transform: translateY(28px) scale(.96); }
+#detail[open], #detail[open]::backdrop { opacity: 1; transform: none; transition-duration: 320ms, 480ms, 480ms, 480ms; transition-timing-function: ease, var(--ease); }
+@starting-style { #detail[open] { opacity: 0; transform: translateY(28px) scale(.96); } #detail[open]::backdrop { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #detail, #detail::backdrop { transition: none !important; } }
+html { padding-right: var(--sb, 0px); }
+header.fixed, #to-top { margin-right: var(--sb, 0px); }
+/* Responsive layout. */
+.hero { display: grid; gap: 28px; justify-items: center; }
+.hero-text { align-items: center; text-align: center; }
+.hero-text > :last-child { justify-content: center; }
+#badge { order: -1; height: 290px; }
+@media (min-width: 768px), (min-width: 560px) and (orientation: landscape) { /* tablet, desktop, phone on its side */
+  .hero { grid-template-columns: 7fr 5fr; align-items: center; gap: 32px; }
+  .hero-text { align-items: flex-start; text-align: left; justify-self: start; }
+  .hero-text > :last-child { justify-content: flex-start; }
+  #badge { order: 0; height: min(660px, calc(100svh - 140px)); }
+}
+@media (min-width: 768px) and (max-width: 1023px) { .hero-text h1 { font-size: 46px; line-height: 52px; } }
+@media (max-width: 1023px) { /* campus logos get their own space beside the text */
+  #education .campus { height: 116px; right: 4px; }
+  #education h4, #education p { max-width: calc(100% - 104px); }
+}
+@media (max-width: 639px) {
+  footer { flex-direction: column; gap: 6px !important; } /* centred, clear of the rocket button */
+  #contact a { margin-right: -4px; }
+  .hero-text > :last-child { gap: 10px; }
+  .hero-text > :last-child > a { padding-inline: 18px; }
+  .tilt h3 { font-size: 17px; line-height: 24px; }
+  .timeline { padding-left: 20px; margin-left: 6px; gap: 20px; }
+  .timeline > li > span { left: -29px; }
+  #year-scrub { margin-inline: calc(50% - 50vw); padding-inline: 20px; }
+  /* project cards become compact rows: number, title, icon */
+  #more-projects { gap: 12px; }
+  .tilt { display: grid; grid-template-columns: 32px 1fr 24px; gap: 10px 12px; padding: 18px; align-items: start; }
+  .tilt > :first-child { display: contents; }
+  .tilt > :first-child > :first-child { font-size: 20px; line-height: 24px; color: #3D72AD; }
+  .tilt > :first-child > :nth-child(2) { grid-area: 1 / 3; }
+  .tilt > :nth-child(2) { grid-area: 1 / 2; }
+  .tilt > .chip { grid-area: 2 / 2; justify-self: start; }
+  .client-logo { height: 78px; }
+  .client-logo[src*=anindya] { height: 87px; }
+}
+@media (max-width: 419px) { #nav a { padding-inline: 11px; } }
+@media (max-width: 359px) { #nav a { padding-inline: 9px; font-size: 13px; } }
+@media (max-width: 389px), (orientation: landscape) and (max-height: 480px) { /* small phones, and phones on their side */
+  .hero-text h1 { font-size: 33px; line-height: 40px; }
+  .hero-text [role=status] > :last-child { font-size: 11px; letter-spacing: 0; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  #top { padding-top: 84px; padding-bottom: 24px; }
+  .hero-text { gap: 14px; }
+  .hero-text .text-title-lg { font-size: 17px; line-height: 24px; }
+}
